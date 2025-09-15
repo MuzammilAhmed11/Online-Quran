@@ -1,0 +1,113 @@
+.mcb-section .mcb-wrap .mcb-item-75bf3b262 .title {
+    background-position: center center;
+    text-align: center
+}
+
+.mcb-section .mcb-wrap .mcb-item-75bf3b262 .mcb-column-inner-75bf3b262 {
+    margin-bottom: 15px;
+    background-color: rgba(255, 255, 255, .7)
+}
+
+.mcb-section .mcb-wrap .mcb-item-75bf3b262 .title,
+.mcb-section .mcb-wrap .mcb-item-75bf3b262 .title a {
+    color: #0D16BD
+}
+
+.mcb-section .mcb-wrap .mcb-item-f15b6995c .title {
+    background-position: center center;
+    text-align: center
+}
+
+.mcb-section .mcb-wrap .mcb-item-f15b6995c .title,
+.mcb-section .mcb-wrap .mcb-item-f15b6995c .title a {
+    color: #FFC107
+}
+
+.mcb-section .mcb-wrap .mcb-item-f15b6995c .mcb-column-inner-f15b6995c {
+    background-color: rgba(255, 255, 255, .7)
+}
+
+.mcb-section .mcb-wrap-76cb1f97c .mcb-wrap-inner-76cb1f97c {
+    margin-bottom: 20px;
+    justify-content: center
+}
+
+.mcb-section .mcb-wrap .mcb-item-6d089e111 .title {
+    background-position: center center;
+    text-align: center
+}
+
+.mcb-section .mcb-wrap .mcb-item-6d089e111 .mcb-column-inner-6d089e111 {
+    margin-bottom: 15px
+}
+
+.mcb-section .mcb-wrap .mcb-item-d6afb9387 .column_attr {
+    text-align: center
+}
+
+.mcb-section .mcb-wrap-46ffdd10f .mcb-wrap-inner-46ffdd10f {
+    padding-right: 5%;
+    padding-left: 5%;
+    background-color: rgba(255, 255, 255, .7)
+}
+
+.mcb-section .mcb-wrap .mcb-item-ef002cbee .title {
+    background-position: center center;
+    text-align: center
+}
+
+.mcb-section .mcb-wrap .mcb-item-ef002cbee .mcb-column-inner-ef002cbee {
+    margin-bottom: 15px
+}
+
+.mcb-section .mcb-wrap .mcb-item-b7b8331de .column_attr {
+    text-align: center
+}
+
+.mcb-section .mcb-wrap-887fdc528 .mcb-wrap-inner-887fdc528 {
+    padding-right: 5%;
+    padding-left: 5%;
+    background-color: rgba(255, 255, 255, .7)
+}
+
+.mcb-section .mcb-wrap .mcb-item-b2e3865bb .title {
+    background-position: center center;
+    text-align: center
+}
+
+.mcb-section .mcb-wrap .mcb-item-b2e3865bb .mcb-column-inner-b2e3865bb {
+    margin-bottom: 15px
+}
+
+.mcb-section .mcb-wrap .mcb-item-8bc34894f .column_attr {
+    text-align: center
+}
+
+.mcb-section .mcb-wrap-b45354ecc .mcb-wrap-inner-b45354ecc {
+    padding-right: 5%;
+    padding-left: 5%;
+    background-color: rgba(255, 255, 255, .7)
+}
+
+.mcb-section-0cda72cbc .mcb-background-overlay {
+    opacity: .3;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-image: url(https://quranforkids.com/wp-content/uploads/2024/12/1-2-scaled.webp#15861)
+}
+
+@media(max-width:767px) {
+    .mcb-section .mcb-wrap-46ffdd10f .mcb-wrap-inner-46ffdd10f {
+        padding-right: 0;
+        padding-left: 0
+    }
+    .mcb-section .mcb-wrap-887fdc528 .mcb-wrap-inner-887fdc528 {
+        padding-right: 0;
+        padding-left: 0
+    }
+    .mcb-section .mcb-wrap-b45354ecc .mcb-wrap-inner-b45354ecc {
+        padding-right: 0;
+        padding-left: 0
+    }
+}

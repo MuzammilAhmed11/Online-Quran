@@ -1,0 +1,3248 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js " itemscope itemtype="https://schema.org/WebPage">
+
+<head>
+    <meta charset="UTF-8" />
+    <script>if (navigator.userAgent.match(/MSIE|Internet Explorer/i) || navigator.userAgent.match(/Trident\/7\..*?rv:11/i)) { var href = document.location.href; if (!href.match(/[?&]nowprocket/)) { if (href.indexOf("?") == -1) { if (href.indexOf("#") == -1) { document.location.href = href + "?nowprocket=1" } else { document.location.href = href.replace("#", "?nowprocket=1#") } } else { if (href.indexOf("#") == -1) { document.location.href = href + "&nowprocket=1" } else { document.location.href = href.replace("#", "&nowprocket=1#") } } } }</script>
+    <script>class RocketLazyLoadScripts { constructor() { this.v = "1.2.3", this.triggerEvents = ["keydown", "mousedown", "mousemove", "touchmove", "touchstart", "touchend", "wheel"], this.userEventHandler = this._triggerListener.bind(this), this.touchStartHandler = this._onTouchStart.bind(this), this.touchMoveHandler = this._onTouchMove.bind(this), this.touchEndHandler = this._onTouchEnd.bind(this), this.clickHandler = this._onClick.bind(this), this.interceptedClicks = [], window.addEventListener("pageshow", t => { this.persisted = t.persisted }), window.addEventListener("DOMContentLoaded", () => { this._preconnect3rdParties() }), this.delayedScripts = { normal: [], async: [], defer: [] }, this.trash = [], this.allJQueries = [] } _addUserInteractionListener(t) { if (document.hidden) { t._triggerListener(); return } this.triggerEvents.forEach(e => window.addEventListener(e, t.userEventHandler, { passive: !0 })), window.addEventListener("touchstart", t.touchStartHandler, { passive: !0 }), window.addEventListener("mousedown", t.touchStartHandler), document.addEventListener("visibilitychange", t.userEventHandler) } _removeUserInteractionListener() { this.triggerEvents.forEach(t => window.removeEventListener(t, this.userEventHandler, { passive: !0 })), document.removeEventListener("visibilitychange", this.userEventHandler) } _onTouchStart(t) { "HTML" !== t.target.tagName && (window.addEventListener("touchend", this.touchEndHandler), window.addEventListener("mouseup", this.touchEndHandler), window.addEventListener("touchmove", this.touchMoveHandler, { passive: !0 }), window.addEventListener("mousemove", this.touchMoveHandler), t.target.addEventListener("click", this.clickHandler), this._renameDOMAttribute(t.target, "onclick", "rocket-onclick"), this._pendingClickStarted()) } _onTouchMove(t) { window.removeEventListener("touchend", this.touchEndHandler), window.removeEventListener("mouseup", this.touchEndHandler), window.removeEventListener("touchmove", this.touchMoveHandler, { passive: !0 }), window.removeEventListener("mousemove", this.touchMoveHandler), t.target.removeEventListener("click", this.clickHandler), this._renameDOMAttribute(t.target, "rocket-onclick", "onclick"), this._pendingClickFinished() } _onTouchEnd(t) { window.removeEventListener("touchend", this.touchEndHandler), window.removeEventListener("mouseup", this.touchEndHandler), window.removeEventListener("touchmove", this.touchMoveHandler, { passive: !0 }), window.removeEventListener("mousemove", this.touchMoveHandler) } _onClick(t) { t.target.removeEventListener("click", this.clickHandler), this._renameDOMAttribute(t.target, "rocket-onclick", "onclick"), this.interceptedClicks.push(t), t.preventDefault(), t.stopPropagation(), t.stopImmediatePropagation(), this._pendingClickFinished() } _replayClicks() { window.removeEventListener("touchstart", this.touchStartHandler, { passive: !0 }), window.removeEventListener("mousedown", this.touchStartHandler), this.interceptedClicks.forEach(t => { t.target.dispatchEvent(new MouseEvent("click", { view: t.view, bubbles: !0, cancelable: !0 })) }) } _waitForPendingClicks() { return new Promise(t => { this._isClickPending ? this._pendingClickFinished = t : t() }) } _pendingClickStarted() { this._isClickPending = !0 } _pendingClickFinished() { this._isClickPending = !1 } _renameDOMAttribute(t, e, r) { t.hasAttribute && t.hasAttribute(e) && (event.target.setAttribute(r, event.target.getAttribute(e)), event.target.removeAttribute(e)) } _triggerListener() { this._removeUserInteractionListener(this), "loading" === document.readyState ? document.addEventListener("DOMContentLoaded", this._loadEverythingNow.bind(this)) : this._loadEverythingNow() } _preconnect3rdParties() { let t = []; document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(e => { if (e.hasAttribute("src")) { let r = new URL(e.src).origin; r !== location.origin && t.push({ src: r, crossOrigin: e.crossOrigin || "module" === e.getAttribute("data-rocket-type") }) } }), t = [...new Map(t.map(t => [JSON.stringify(t), t])).values()], this._batchInjectResourceHints(t, "preconnect") } async _loadEverythingNow() { this.lastBreath = Date.now(), this._delayEventListeners(this), this._delayJQueryReady(this), this._handleDocumentWrite(), this._registerAllDelayedScripts(), this._preloadAllScripts(), await this._loadScriptsFromList(this.delayedScripts.normal), await this._loadScriptsFromList(this.delayedScripts.defer), await this._loadScriptsFromList(this.delayedScripts.async); try { await this._triggerDOMContentLoaded(), await this._triggerWindowLoad() } catch (t) { console.error(t) } window.dispatchEvent(new Event("rocket-allScriptsLoaded")), this._waitForPendingClicks().then(() => { this._replayClicks() }), this._emptyTrash() } _registerAllDelayedScripts() { document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(t => { t.hasAttribute("data-rocket-src") ? t.hasAttribute("async") && !1 !== t.async ? this.delayedScripts.async.push(t) : t.hasAttribute("defer") && !1 !== t.defer || "module" === t.getAttribute("data-rocket-type") ? this.delayedScripts.defer.push(t) : this.delayedScripts.normal.push(t) : this.delayedScripts.normal.push(t) }) } async _transformScript(t) { return new Promise((await this._littleBreath(), navigator.userAgent.indexOf("Firefox/") > 0 || "" === navigator.vendor) ? e => { let r = document.createElement("script");[...t.attributes].forEach(t => { let e = t.nodeName; "type" !== e && ("data-rocket-type" === e && (e = "type"), "data-rocket-src" === e && (e = "src"), r.setAttribute(e, t.nodeValue)) }), t.text && (r.text = t.text), r.hasAttribute("src") ? (r.addEventListener("load", e), r.addEventListener("error", e)) : (r.text = t.text, e()); try { t.parentNode.replaceChild(r, t) } catch (i) { e() } } : async e => { function r() { t.setAttribute("data-rocket-status", "failed"), e() } try { let i = t.getAttribute("data-rocket-type"), n = t.getAttribute("data-rocket-src"); t.text, i ? (t.type = i, t.removeAttribute("data-rocket-type")) : t.removeAttribute("type"), t.addEventListener("load", function r() { t.setAttribute("data-rocket-status", "executed"), e() }), t.addEventListener("error", r), n ? (t.removeAttribute("data-rocket-src"), t.src = n) : t.src = "data:text/javascript;base64," + window.btoa(unescape(encodeURIComponent(t.text))) } catch (s) { r() } }) } async _loadScriptsFromList(t) { let e = t.shift(); return e && e.isConnected ? (await this._transformScript(e), this._loadScriptsFromList(t)) : Promise.resolve() } _preloadAllScripts() { this._batchInjectResourceHints([...this.delayedScripts.normal, ...this.delayedScripts.defer, ...this.delayedScripts.async], "preload") } _batchInjectResourceHints(t, e) { var r = document.createDocumentFragment(); t.forEach(t => { let i = t.getAttribute && t.getAttribute("data-rocket-src") || t.src; if (i) { let n = document.createElement("link"); n.href = i, n.rel = e, "preconnect" !== e && (n.as = "script"), t.getAttribute && "module" === t.getAttribute("data-rocket-type") && (n.crossOrigin = !0), t.crossOrigin && (n.crossOrigin = t.crossOrigin), t.integrity && (n.integrity = t.integrity), r.appendChild(n), this.trash.push(n) } }), document.head.appendChild(r) } _delayEventListeners(t) { let e = {}; function r(t, r) { !function t(r) { !e[r] && (e[r] = { originalFunctions: { add: r.addEventListener, remove: r.removeEventListener }, eventsToRewrite: [] }, r.addEventListener = function () { arguments[0] = i(arguments[0]), e[r].originalFunctions.add.apply(r, arguments) }, r.removeEventListener = function () { arguments[0] = i(arguments[0]), e[r].originalFunctions.remove.apply(r, arguments) }); function i(t) { return e[r].eventsToRewrite.indexOf(t) >= 0 ? "rocket-" + t : t } }(t), e[t].eventsToRewrite.push(r) } function i(t, e) { let r = t[e]; Object.defineProperty(t, e, { get: () => r || function () { }, set(i) { t["rocket" + e] = r = i } }) } r(document, "DOMContentLoaded"), r(window, "DOMContentLoaded"), r(window, "load"), r(window, "pageshow"), r(document, "readystatechange"), i(document, "onreadystatechange"), i(window, "onload"), i(window, "onpageshow") } _delayJQueryReady(t) { let e; function r(r) { if (r && r.fn && !t.allJQueries.includes(r)) { r.fn.ready = r.fn.init.prototype.ready = function (e) { return t.domReadyFired ? e.bind(document)(r) : document.addEventListener("rocket-DOMContentLoaded", () => e.bind(document)(r)), r([]) }; let i = r.fn.on; r.fn.on = r.fn.init.prototype.on = function () { if (this[0] === window) { function t(t) { return t.split(" ").map(t => "load" === t || 0 === t.indexOf("load.") ? "rocket-jquery-load" : t).join(" ") } "string" == typeof arguments[0] || arguments[0] instanceof String ? arguments[0] = t(arguments[0]) : "object" == typeof arguments[0] && Object.keys(arguments[0]).forEach(e => { let r = arguments[0][e]; delete arguments[0][e], arguments[0][t(e)] = r }) } return i.apply(this, arguments), this }, t.allJQueries.push(r) } e = r } r(window.jQuery), Object.defineProperty(window, "jQuery", { get: () => e, set(t) { r(t) } }) } async _triggerDOMContentLoaded() { this.domReadyFired = !0, await this._littleBreath(), document.dispatchEvent(new Event("rocket-DOMContentLoaded")), await this._littleBreath(), window.dispatchEvent(new Event("rocket-DOMContentLoaded")), await this._littleBreath(), document.dispatchEvent(new Event("rocket-readystatechange")), await this._littleBreath(), document.rocketonreadystatechange && document.rocketonreadystatechange() } async _triggerWindowLoad() { await this._littleBreath(), window.dispatchEvent(new Event("rocket-load")), await this._littleBreath(), window.rocketonload && window.rocketonload(), await this._littleBreath(), this.allJQueries.forEach(t => t(window).trigger("rocket-jquery-load")), await this._littleBreath(); let t = new Event("rocket-pageshow"); t.persisted = this.persisted, window.dispatchEvent(t), await this._littleBreath(), window.rocketonpageshow && window.rocketonpageshow({ persisted: this.persisted }) } _handleDocumentWrite() { let t = new Map; document.write = document.writeln = function (e) { let r = document.currentScript; r || console.error("WPRocket unable to document.write this: " + e); let i = document.createRange(), n = r.parentElement, s = t.get(r); void 0 === s && (s = r.nextSibling, t.set(r, s)); let a = document.createDocumentFragment(); i.setStart(a, 0), a.appendChild(i.createContextualFragment(e)), n.insertBefore(a, s) } } async _littleBreath() { Date.now() - this.lastBreath > 45 && (await this._requestAnimFrame(), this.lastBreath = Date.now()) } async _requestAnimFrame() { return document.hidden ? new Promise(t => setTimeout(t)) : new Promise(t => requestAnimationFrame(t)) } _emptyTrash() { this.trash.forEach(t => t.remove()) } static run() { let t = new RocketLazyLoadScripts; t._addUserInteractionListener(t) } } RocketLazyLoadScripts.run();</script>
+
+
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+    <style>
+        img:is([sizes="auto" i], [sizes^="auto," i]) {
+            contain-intrinsic-size: 3000px 1500px
+        }
+    </style>
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
+
+
+    <title>Tajweed And Tarteel - Islam Seeds Online Quran Academy</title>
+    <link rel="canonical" href="https://onlinequranstar.com/tajweed-and-tarteel-course-2.html" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Tajweed And Tarteel" />
+    <meta property="og:url" content="https://onlinequranstar.com/tajweed-and-tarteel-course-2.html" />
+    <meta property="og:site_name" content="Islam Seeds Online Quran Academy" />
+    <meta property="article:publisher" content="" />
+    <meta property="article:modified_time" content="2024-10-12T11:07:46+00:00" />
+    <meta property="og:image"
+        content="wp-content/uploads/2024/07/cropped-290f6f4b-747c-4f56-a62b-907ee4f18119-removebg-preview.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Islamseed" />
+    <script type="application/ld+json"
+        class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html","url":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html","name":"quran-memorization-and-tafseer.html - Islam Seeds Online Quran Academy","isPartOf":{"@id":"https://onlinequranstar.com/#website"},"datePublished":"2024-07-23T09:12:03+00:00","dateModified":"2024-10-12T11:07:46+00:00","breadcrumb":{"@id":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://onlinequranstar.com/tajweed-and-tarteel-course-2.html"]}]},
+        {"@type":"BreadcrumbList","@id":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onlinequranstar.com/"},{"@type":"ListItem","position":2,"name":"quran-memorization-and-tafseer.html"}]},{"@type":"WebSite","@id":"https://onlinequranstar.com/#website","url":"https://onlinequranstar.com/","name":"Islam Seeds Online Quran Academy","description":"Islam Seeds Online Quran Academy  | Online Quran Classes","publisher":{"@id":"https://onlinequranstar.com/#organization"},"alternateName":"IslamSeed | Online Quran Classes","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://onlinequranstar.com/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":["Organization","Place"],"@id":"https://onlinequranstar.com/#organization","name":"Islam Seeds Online Quran Academy","alternateName":"Islam Seeds","url":"https://onlinequranstar.com/","logo":{"@id":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html#local-main-organization-logo"},"image":{"@id":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html#local-main-organization-logo"},"sameAs":["https://www.facebook.com/islamseeds/","https://x.com/islamseeds"],"description":"Islam Seeds Online Quran Academy is an online Quran academy that provides one-on-one Quran classes with professional and certified Quran teachers. We offer online Quran learning for kids and adults with courses like Noorani Qaida, Quran with Tajweed, Quran Memorization (Hifz), and Islamic Studies. Our mission is to help Muslims around the world learn the Quran from the comfort of their homes with flexible schedules and affordable packages.","legalName":"Islam Seeds Online Quran Academy","foundingDate":"2008-02-24","numberOfEmployees":{"@type":"QuantitativeValue","minValue":"201","maxValue":"500"},"publishingPrinciples":"https://onlinequranstar.com/privacy-policy-2/","ownershipFundingInfo":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html","actionableFeedbackPolicy":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html","correctionsPolicy":"https://onlinequranstar.com/privacy-policy-2/","ethicsPolicy":"https://onlinequranstar.com/privacy-policy-2/","diversityPolicy":"https://onlinequranstar.com/privacy-policy-2/","diversityStaffingReport":"https://onlinequranstar.com/privacy-policy-2/","telephone":[],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"17:00"}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https://onlinequranstar.com/tajweed-and-tarteel-course-2.html#local-main-organization-logo","url":"https://onlinequranstar.com/wp-content/uploads/2024/07/290f6f4b-747c-4f56-a62b-907ee4f18119-removebg-preview.png","contentUrl":"https://onlinequranstar.com/wp-content/uploads/2024/07/290f6f4b-747c-4f56-a62b-907ee4f18119-removebg-preview.png","width":500,"height":500,"caption":"Islam Seeds Online Quran Academy"}]}</script>
+
+
+    <style id='global-styles-inline-css' type='text/css'>
+        :root {
+            --wp--preset--aspect-ratio--square: 1;
+            --wp--preset--aspect-ratio--4-3: 4/3;
+            --wp--preset--aspect-ratio--3-4: 3/4;
+            --wp--preset--aspect-ratio--3-2: 3/2;
+            --wp--preset--aspect-ratio--2-3: 2/3;
+            --wp--preset--aspect-ratio--16-9: 16/9;
+            --wp--preset--aspect-ratio--9-16: 9/16;
+            --wp--preset--color--black: #000000;
+            --wp--preset--color--cyan-bluish-gray: #abb8c3;
+            --wp--preset--color--white: #ffffff;
+            --wp--preset--color--pale-pink: #f78da7;
+            --wp--preset--color--vivid-red: #cf2e2e;
+            --wp--preset--color--luminous-vivid-orange: #ff6900;
+            --wp--preset--color--luminous-vivid-amber: #fcb900;
+            --wp--preset--color--light-green-cyan: #7bdcb5;
+            --wp--preset--color--vivid-green-cyan: #00d084;
+            --wp--preset--color--pale-cyan-blue: #8ed1fc;
+            --wp--preset--color--vivid-cyan-blue: #0693e3;
+            --wp--preset--color--vivid-purple: #9b51e0;
+            --wp--preset--color--kb-palette-7: #0D16BD;
+            --wp--preset--color--kb-palette-8: #888888;
+            --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg, rgba(6, 147, 227, 1) 0%, rgb(155, 81, 224) 100%);
+            --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg, rgb(122, 220, 180) 0%, rgb(0, 208, 130) 100%);
+            --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg, rgba(252, 185, 0, 1) 0%, rgba(255, 105, 0, 1) 100%);
+            --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg, rgba(255, 105, 0, 1) 0%, rgb(207, 46, 46) 100%);
+            --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg, rgb(238, 238, 238) 0%, rgb(169, 184, 195) 100%);
+            --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg, rgb(74, 234, 220) 0%, rgb(151, 120, 209) 20%, rgb(207, 42, 186) 40%, rgb(238, 44, 130) 60%, rgb(251, 105, 98) 80%, rgb(254, 248, 76) 100%);
+            --wp--preset--gradient--blush-light-purple: linear-gradient(135deg, rgb(255, 206, 236) 0%, rgb(152, 150, 240) 100%);
+            --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg, rgb(254, 205, 165) 0%, rgb(254, 45, 45) 50%, rgb(107, 0, 62) 100%);
+            --wp--preset--gradient--luminous-dusk: linear-gradient(135deg, rgb(255, 203, 112) 0%, rgb(199, 81, 192) 50%, rgb(65, 88, 208) 100%);
+            --wp--preset--gradient--pale-ocean: linear-gradient(135deg, rgb(255, 245, 203) 0%, rgb(182, 227, 212) 50%, rgb(51, 167, 181) 100%);
+            --wp--preset--gradient--electric-grass: linear-gradient(135deg, rgb(202, 248, 128) 0%, rgb(113, 206, 126) 100%);
+            --wp--preset--gradient--midnight: linear-gradient(135deg, rgb(2, 3, 129) 0%, rgb(40, 116, 252) 100%);
+            --wp--preset--font-size--small: 13px;
+            --wp--preset--font-size--medium: 20px;
+            --wp--preset--font-size--large: 36px;
+            --wp--preset--font-size--x-large: 42px;
+            --wp--preset--spacing--20: 0.44rem;
+            --wp--preset--spacing--30: 0.67rem;
+            --wp--preset--spacing--40: 1rem;
+            --wp--preset--spacing--50: 1.5rem;
+            --wp--preset--spacing--60: 2.25rem;
+            --wp--preset--spacing--70: 3.38rem;
+            --wp--preset--spacing--80: 5.06rem;
+            --wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);
+            --wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);
+            --wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);
+            --wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);
+            --wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);
+        }
+
+        :where(.is-layout-flex) {
+            gap: 0.5em;
+        }
+
+        :where(.is-layout-grid) {
+            gap: 0.5em;
+        }
+
+        body .is-layout-flex {
+            display: flex;
+        }
+
+        .is-layout-flex {
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .is-layout-flex> :is(*, div) {
+            margin: 0;
+        }
+
+        body .is-layout-grid {
+            display: grid;
+        }
+
+        .is-layout-grid> :is(*, div) {
+            margin: 0;
+        }
+
+        :where(.wp-block-columns.is-layout-flex) {
+            gap: 2em;
+        }
+
+        :where(.wp-block-columns.is-layout-grid) {
+            gap: 2em;
+        }
+
+        :where(.wp-block-post-template.is-layout-flex) {
+            gap: 1.25em;
+        }
+
+        :where(.wp-block-post-template.is-layout-grid) {
+            gap: 1.25em;
+        }
+
+        .has-black-color {
+            color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-color {
+            color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-color {
+            color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-color {
+            color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-color {
+            color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-color {
+            color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-color {
+            color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-color {
+            color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-color {
+            color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-color {
+            color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-color {
+            color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-color {
+            color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-black-background-color {
+            background-color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-background-color {
+            background-color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-background-color {
+            background-color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-background-color {
+            background-color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-background-color {
+            background-color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-background-color {
+            background-color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-background-color {
+            background-color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-background-color {
+            background-color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-background-color {
+            background-color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-background-color {
+            background-color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-background-color {
+            background-color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-background-color {
+            background-color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-black-border-color {
+            border-color: var(--wp--preset--color--black) !important;
+        }
+
+        .has-cyan-bluish-gray-border-color {
+            border-color: var(--wp--preset--color--cyan-bluish-gray) !important;
+        }
+
+        .has-white-border-color {
+            border-color: var(--wp--preset--color--white) !important;
+        }
+
+        .has-pale-pink-border-color {
+            border-color: var(--wp--preset--color--pale-pink) !important;
+        }
+
+        .has-vivid-red-border-color {
+            border-color: var(--wp--preset--color--vivid-red) !important;
+        }
+
+        .has-luminous-vivid-orange-border-color {
+            border-color: var(--wp--preset--color--luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-amber-border-color {
+            border-color: var(--wp--preset--color--luminous-vivid-amber) !important;
+        }
+
+        .has-light-green-cyan-border-color {
+            border-color: var(--wp--preset--color--light-green-cyan) !important;
+        }
+
+        .has-vivid-green-cyan-border-color {
+            border-color: var(--wp--preset--color--vivid-green-cyan) !important;
+        }
+
+        .has-pale-cyan-blue-border-color {
+            border-color: var(--wp--preset--color--pale-cyan-blue) !important;
+        }
+
+        .has-vivid-cyan-blue-border-color {
+            border-color: var(--wp--preset--color--vivid-cyan-blue) !important;
+        }
+
+        .has-vivid-purple-border-color {
+            border-color: var(--wp--preset--color--vivid-purple) !important;
+        }
+
+        .has-vivid-cyan-blue-to-vivid-purple-gradient-background {
+            background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;
+        }
+
+        .has-light-green-cyan-to-vivid-green-cyan-gradient-background {
+            background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;
+        }
+
+        .has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background {
+            background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;
+        }
+
+        .has-luminous-vivid-orange-to-vivid-red-gradient-background {
+            background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;
+        }
+
+        .has-very-light-gray-to-cyan-bluish-gray-gradient-background {
+            background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;
+        }
+
+        .has-cool-to-warm-spectrum-gradient-background {
+            background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;
+        }
+
+        .has-blush-light-purple-gradient-background {
+            background: var(--wp--preset--gradient--blush-light-purple) !important;
+        }
+
+        .has-blush-bordeaux-gradient-background {
+            background: var(--wp--preset--gradient--blush-bordeaux) !important;
+        }
+
+        .has-luminous-dusk-gradient-background {
+            background: var(--wp--preset--gradient--luminous-dusk) !important;
+        }
+
+        .has-pale-ocean-gradient-background {
+            background: var(--wp--preset--gradient--pale-ocean) !important;
+        }
+
+        .has-electric-grass-gradient-background {
+            background: var(--wp--preset--gradient--electric-grass) !important;
+        }
+
+        .has-midnight-gradient-background {
+            background: var(--wp--preset--gradient--midnight) !important;
+        }
+
+        .has-small-font-size {
+            font-size: var(--wp--preset--font-size--small) !important;
+        }
+
+        .has-medium-font-size {
+            font-size: var(--wp--preset--font-size--medium) !important;
+        }
+
+        .has-large-font-size {
+            font-size: var(--wp--preset--font-size--large) !important;
+        }
+
+        .has-x-large-font-size {
+            font-size: var(--wp--preset--font-size--x-large) !important;
+        }
+
+        :where(.wp-block-post-template.is-layout-flex) {
+            gap: 1.25em;
+        }
+
+        :where(.wp-block-post-template.is-layout-grid) {
+            gap: 1.25em;
+        }
+
+        :where(.wp-block-columns.is-layout-flex) {
+            gap: 2em;
+        }
+
+        :where(.wp-block-columns.is-layout-grid) {
+            gap: 2em;
+        }
+
+        :root :where(.wp-block-pullquote) {
+            font-size: 1.5em;
+            line-height: 1.6;
+        }
+    </style>
+ 
+    <style id='wpb-pcf-styles-inline-css' type='text/css'>
+        .wpb-pcf-btn-default,
+        .wpb-pcf-form-style-true input[type=submit],
+        .wpb-pcf-form-style-true input[type=button],
+        .wpb-pcf-form-style-true input[type=submit],
+        .wpb-pcf-form-style-true input[type=button] {
+            color: #ffffff !important;
+            background: #17a2b8 !important;
+        }
+
+        .wpb-pcf-btn-default:hover,
+        .wpb-pcf-btn-default:focus,
+        .wpb-pcf-form-style-true input[type=submit]:hover,
+        .wpb-pcf-form-style-true input[type=submit]:focus,
+        .wpb-pcf-form-style-true input[type=button]:hover,
+        .wpb-pcf-form-style-true input[type=button]:focus,
+        .wpb-pcf-form-style-true input[type=submit]:hover,
+        .wpb-pcf-form-style-true input[type=button]:hover,
+        .wpb-pcf-form-style-true input[type=submit]:focus,
+        .wpb-pcf-form-style-true input[type=button]:focus {
+            color: #ffffff !important;
+            background: #138496 !important;
+        }
+    </style>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link data-minify="1" rel='stylesheet' id='mfn-be-css'
+        href='wp-content/cache/min/1/wp-content/themes/betheme/css/be.min.css?ver=1741159421'
+        type='text/css' media='all' />
+    <link rel='stylesheet' id='mfn-animations-css'
+        href='wp-content/themes/betheme/assets/animations/animations.min.css?ver=27.5'
+        type='text/css' media='all' />
+    <link data-minify="1" rel='stylesheet' id='mfn-font-awesome-css'
+        href='wp-content/cache/min/1/wp-content/themes/betheme/fonts/fontawesome/fontawesome.min.css?ver=1741159421'
+        type='text/css' media='all' />
+    <link rel='stylesheet' id='mfn-responsive-css'
+        href='wp-content/themes/betheme/css/responsive.min.css?ver=27.5' type='text/css'
+        media='all' />
+    <link data-minify="1" rel='stylesheet' id='mfn-local-fonts-css'
+        href='wp-content/cache/min/1/wp-content/uploads/betheme/fonts/mfn-local-fonts.css?ver=1741159421'
+        type='text/css' media='all' />
+    <link data-minify="1" rel='stylesheet' id='mfn-static-css'
+        href='wp-content/cache/min/1/wp-content/uploads/betheme/css/static.css?ver=1741159421'
+        type='text/css' media='all' />
+    <style id='kadence-blocks-global-variables-inline-css' type='text/css'>
+        :root {
+            --global-kb-font-size-sm: clamp(0.8rem, 0.73rem + 0.217vw, 0.9rem);
+            --global-kb-font-size-md: clamp(1.1rem, 0.995rem + 0.326vw, 1.25rem);
+            --global-kb-font-size-lg: clamp(1.75rem, 1.576rem + 0.543vw, 2rem);
+            --global-kb-font-size-xl: clamp(2.25rem, 1.728rem + 1.63vw, 3rem);
+            --global-kb-font-size-xxl: clamp(2.5rem, 1.456rem + 3.26vw, 4rem);
+            --global-kb-font-size-xxxl: clamp(2.75rem, 0.489rem + 7.065vw, 6rem);
+        }
+
+        :root {
+            --global-palette1: #3182CE;
+            --global-palette2: #2B6CB0;
+            --global-palette3: #1A202C;
+            --global-palette4: #2D3748;
+            --global-palette5: #4A5568;
+            --global-palette6: #718096;
+            --global-palette7: #EDF2F7;
+            --global-palette8: #F7FAFC;
+            --global-palette9: #ffffff;
+        }
+    </style>
+    <style id='mfn-dynamic-inline-css' type='text/css'>
+        #Subheader {
+            background-image: url(wp-content/uploads/2024/04/Brown-and-Gold-Modern-Jamat-Ul-Vida-Greeting-Facebook-Post-1.jpg#15246)
+        }
+
+        form input.display-none {
+            display: none !important
+        }
+
+        body {
+            --mfn-subheader-image: url(wp-content/uploads/2024/04/Brown-and-Gold-Modern-Jamat-Ul-Vida-Greeting-Facebook-Post-1.jpg#15246);
+        }
+
+        /* Local Page Style 185 */
+        .mcb-section .mcb-wrap .mcb-item-8ca86c9f6 .title {
+            background-position: center center;
+            text-align: center;
+            font-size: 48px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-8ca86c9f6 .title,
+        .mcb-section .mcb-wrap .mcb-item-8ca86c9f6 .title a {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-8ca86c9f6 .mcb-column-inner-8ca86c9f6 {
+            margin-top: 50px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-6fcd36768 .title {
+            background-position: center center;
+            text-align: center;
+        }
+
+        .mcb-section .mcb-wrap-cc69d94a8 .mcb-wrap-inner-cc69d94a8 {
+            border-radius: 30px 30px 30px 30px;
+            padding-top: 0px;
+            padding-right: 5%;
+            padding-bottom: 0px;
+            padding-left: 5%;
+            margin-top: 0px;
+            margin-right: 0px;
+            margin-bottom: 0px;
+            margin-left: 0px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form input:not(.wpcf7-submit),
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form select,
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form textarea {
+            border-radius: 6px 6px 6px 8px;
+            border-style: solid;
+            border-width: 3px 3px 3px 3px;
+            color: #FFF;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form textarea {
+            height: 178px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form input.wpcf7-submit,
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form button {
+            background-color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form input::placeholder,
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form textarea::placeholder {
+            color: #FFF;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form,
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 form label {
+            text-align: left;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9hadr7x18 .mcb-column-inner-9hadr7x18 {
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-iotkey0hg .title {
+            background-position: center center;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-iotkey0hg .title,
+        .mcb-section .mcb-wrap .mcb-item-iotkey0hg .title a {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-iotkey0hg .mcb-column-inner-iotkey0hg {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-oa86p9z7w .mfn-list {
+            --mfn-list-icon-color: #FFC107;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-oa86p9z7w .mcb-column-inner-oa86p9z7w {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mcb-section-61c2f8300 {
+            padding-right: 5%;
+            padding-left: 5%;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-98a8e1ccf .title {
+            background-position: center center;
+            text-align: center;
+            font-size: 38px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-98a8e1ccf .title,
+        .mcb-section .mcb-wrap .mcb-item-98a8e1ccf .title a {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-98a8e1ccf .mcb-column-inner-98a8e1ccf {
+            margin-top: 50px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3chmmh768 .mcb-column-inner-3chmmh768 {
+            text-align: center;
+            margin-top: -20px;
+        }
+
+        .mcb-section .mcb-wrap-8039c864d .mcb-wrap-inner-8039c864d {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .pricing-box .plan-header .price span {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .pricing-box .plan-header .price sup.currency {
+            color: #FFA300;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .pricing-box .plan-header .title {
+            color: #0D16BD;
+            font-size: 20px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .pricing-box .plan-header .price sup.period {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .pricing-box .plan-header p.subtitle {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .pricing-box .plan-inside .pi-content {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .mcb-column-inner-ca6a22df1 {
+            box-shadow: 5px 5px 5px 0 0;
+            padding-bottom: 20px;
+            padding-top: 20px;
+            border-radius: 10px 10px 10px 10px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .pricing-box .plan-header .price span {
+            font-size: 40px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .pricing-box .plan-header .price span {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .pricing-box .plan-header .price sup.currency {
+            color: #FFA300;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .pricing-box .plan-header .title {
+            color: #0D16BD;
+            font-size: 20px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .pricing-box .plan-header .price sup.period {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .pricing-box .plan-header p.subtitle {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .pricing-box .plan-inside .pi-content {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .mcb-column-inner-urjc9zscb {
+            box-shadow: 5px 5px 5px 0 0;
+            padding-bottom: 20px;
+            padding-top: 20px;
+            border-radius: 10px 10px 10px 10px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-urjc9zscb .pricing-box .plan-header .price span {
+            font-size: 40px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .pricing-box .plan-header .price span {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .pricing-box .plan-header .price sup.currency {
+            color: #FFA300;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .pricing-box .plan-header .title {
+            color: #0D16BD;
+            font-size: 20px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .pricing-box .plan-header .price sup.period {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .pricing-box .plan-header p.subtitle {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .pricing-box .plan-inside .pi-content {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .mcb-column-inner-5xgyi2gk7 {
+            box-shadow: 5px 5px 5px 0 0;
+            padding-bottom: 20px;
+            padding-top: 20px;
+            border-radius: 10px 10px 10px 10px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .pricing-box .plan-header .price span {
+            font-size: 40px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .pricing-box .plan-header .price span {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .pricing-box .plan-header .price sup.currency {
+            color: #FFA300;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .pricing-box .plan-header .title {
+            color: #0D16BD;
+            font-size: 20px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .pricing-box .plan-header .price sup.period {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .pricing-box .plan-header p.subtitle {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .pricing-box .plan-inside .pi-content {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .mcb-column-inner-9nwa33oxl {
+            box-shadow: 5px 5px 5px 0 0;
+            padding-bottom: 20px;
+            padding-top: 20px;
+            border-radius: 10px 10px 10px 10px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .pricing-box .plan-header .price span {
+            font-size: 40px;
+        }
+
+        .mcb-section .mcb-wrap-da81ec1c4 .mcb-wrap-inner-da81ec1c4 {
+            align-items: center;
+            justify-content: center;
+            margin-right: 50px;
+            margin-left: 50px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-x75imabcn .title {
+            background-position: center center;
+            text-align: center;
+            font-size: 38px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-x75imabcn .mcb-column-inner-x75imabcn {
+            margin-bottom: 15px;
+            background-color: rgba(255, 255, 255, 0.07);
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-x75imabcn .title,
+        .mcb-section .mcb-wrap .mcb-item-x75imabcn .title a {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap-vgg75oclh .mcb-wrap-inner-vgg75oclh {
+            align-items: center;
+            justify-content: center;
+            padding-top: 0px;
+            padding-right: 0px;
+            padding-bottom: 0px;
+            padding-left: 0px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-7yde2ksee .pricing-box .plan-header .price span {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-7yde2ksee .pricing-box .plan-header .price sup.currency {
+            color: #FFA300;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-7yde2ksee .pricing-box .plan-header .title {
+            color: #0D16BD;
+            font-size: 23px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-7yde2ksee .pricing-box .plan-header .price sup.period {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-7yde2ksee .pricing-box .plan-header p.subtitle {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-7yde2ksee .pricing-box .plan-inside .pi-content {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-7yde2ksee .mcb-column-inner-7yde2ksee {
+            box-shadow: 0 0 0 0 0;
+            padding-bottom: 50px;
+            border-radius: 10px 10px 10px 10px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ds7m9qx4g .pricing-box .plan-header .price span {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ds7m9qx4g .pricing-box .plan-header .price sup.currency {
+            color: #FFA300;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ds7m9qx4g .pricing-box .plan-header .title {
+            color: #0D16BD;
+            font-size: 23px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ds7m9qx4g .pricing-box .plan-header .price sup.period {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ds7m9qx4g .pricing-box .plan-header p.subtitle {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ds7m9qx4g .pricing-box .plan-inside .pi-content {
+            color: #000000;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-ds7m9qx4g .mcb-column-inner-ds7m9qx4g {
+            box-shadow: 0 0 0 0 0;
+            padding-bottom: 50px;
+            border-radius: 10px 10px 10px 10px;
+        }
+
+        .mcb-section .mcb-wrap-0g7w42cg6 .mcb-wrap-inner-0g7w42cg6 {
+            margin-bottom: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mcb-section-7842d0c4b .mcb-background-overlay {
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-image: url(wp-content/uploads/2024/09/1.png#15727);
+            opacity: 0.24;
+        }
+
+        .mcb-section-7842d0c4b .mcb-section-inner-7842d0c4b {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mcb-section-7842d0c4b {
+            padding-top: 0px;
+            padding-bottom: 0px;
+            padding-right: 0px;
+            padding-left: 0px;
+            margin-top: -30px;
+            margin-right: 0px;
+            margin-bottom: 0px;
+            margin-left: 0px;
+        }
+
+        @media(max-width: 767px) {
+            .mcb-section .mcb-wrap .mcb-item-8ca86c9f6 .title {
+                font-size: 26px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-8ca86c9f6 .mcb-column-inner-8ca86c9f6 {
+                padding-bottom: 10px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-6fcd36768 .title {
+                font-size: 14px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-98a8e1ccf .title {
+                font-size: 26px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-98a8e1ccf .mcb-column-inner-98a8e1ccf {
+                padding-bottom: 10px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-ca6a22df1 .mcb-column-inner-ca6a22df1 {
+                margin-bottom: 15px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-urjc9zscb .mcb-column-inner-urjc9zscb {
+                margin-bottom: 15px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-5xgyi2gk7 .mcb-column-inner-5xgyi2gk7 {
+                margin-bottom: 15px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-9nwa33oxl .mcb-column-inner-9nwa33oxl {
+                margin-bottom: 15px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-x75imabcn .title {
+                font-size: 25px;
+            }
+        }
+
+        /* Local Header Style 170 */
+        .mcb-section .mcb-wrap .mcb-item-d80a2c46d .mcb-column-inner-d80a2c46d {
+            margin-left: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 100%;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-d80a2c46d {
+            width: 100px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-d80a2c46d .logo-wrapper {
+            align-items: flex-start;
+        }
+
+        .mcb-section .mcb-wrap-6dff3907b {
+            flex-grow: 1;
+        }
+
+        .mcb-section .mcb-wrap-6dff3907b .mcb-wrap-inner-6dff3907b {
+            align-items: center;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li {
+            --mfn-header-menu-gap: 0px;
+            --mfn-header-menu-icon-gap: 0px;
+            --mfn-header-menu-icon-size: 0px;
+            --mfn-header-menu-submenu-icon-gap: 4px;
+            flex-grow: unset;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li>a {
+            padding-right: 5px;
+            padding-left: 5px;
+            color: #494949;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li.mfn-menu-li>a.mfn-menu-link {
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 600;
+            color: #494949;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu li.mfn-menu-li a.mfn-menu-link {
+            font-size: 13px;
+            line-height: 20px;
+            font-weight: 400;
+            color: #494949;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu .mfn-menu-item-icon>i {
+            color: #494949;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li.mfn-menu-li>a.mfn-menu-link .mfn-menu-subicon i {
+            color: #494949;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu li.mfn-menu-li .mfn-menu-item-icon>i {
+            color: #494949;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu>li.mfn-menu-li>a.mfn-menu-link .mfn-menu-subicon i {
+            color: #494949;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu li.mfn-menu-li a.mfn-menu-link:hover {
+            color: #FFFFFF;
+            background-color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu li.mfn-menu-li:hover>a.mfn-menu-link>.mfn-menu-item-icon>i {
+            color: #FFFFFF;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu>li.current-menu-item.mfn-menu-li>a.mfn-menu-link>.mfn-menu-item-icon i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu>li.mfn-menu-li>a.mfn-menu-link:hover .mfn-menu-subicon i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu>li.current-menu-item.mfn-menu-li>a.mfn-menu-link .mfn-menu-subicon i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li.mfn-menu-li:hover>a.mfn-menu-link {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu a.mfn-menu-link:hover>.mfn-menu-item-icon>i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li.current-menu-item.mfn-menu-li>a.mfn-menu-link>.mfn-menu-item-icon i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li.mfn-menu-li>a.mfn-menu-link:hover .mfn-menu-subicon i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li.current-menu-item.mfn-menu-li>a.mfn-menu-link .mfn-menu-subicon i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu li.mfn-menu-li ul.mfn-submenu {
+            --mfn-header-submenu-border-radius-top: 0px;
+            --mfn-header-submenu-border-radius-right: 0px;
+            --mfn-header-submenu-border-radius-bottom: 0px;
+            --mfn-header-submenu-border-radius-left: 0px;
+            box-shadow: 0px 10px 20px 0px rgba(1, 7, 39, .05);
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu>li.mfn-menu-li {
+            --mfn-header-menu-submenu-icon-gap: 0px;
+            --mfn-header-menu-gap: 20px;
+            flex-grow: unset;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mfn-header-menu {
+            justify-content: center;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-3db808668 .mcb-column-inner-3db808668 {
+            background-color: rgba(255, 255, 255, 0.61);
+        }
+
+        .mcb-section .mcb-wrap-9295007ee {
+            flex-grow: 1;
+        }
+
+        .mcb-section .mcb-wrap-9295007ee .mcb-wrap-inner-9295007ee {
+            align-items: center;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-tmpl-menu-sidebar-wrapper {
+            align-items: center;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-menu-toggle .icon {
+            color: #FFFFFF;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-menu li .mfn-submenu li a {
+            background-color: 0000;
+            color: #2C2B2B;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-menu li .mfn-submenu {
+            background-color: rgba(0, 0, 0, 0);
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-icon-box .desc-wrapper {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-menu-burger {
+            border-radius: 0px 0px 0px 0px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .icon-wrapper i {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-menu>li>a {
+            color: #282525;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5448e244d .mfn-icon-box .icon-wrapper .header-cart-count,
+        .mcb-section .mcb-wrap .mcb-item-5448e244d .mfn-icon-box .icon-wrapper .header-wishlist-count {
+            top: -9px;
+            right: -11px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5448e244d .desc-wrapper {
+            font-size: 12px;
+            line-height: 13px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5448e244d .mfn-icon-box .desc-wrapper {
+            color: #FFFFFF;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5448e244d .icon-wrapper {
+            --mfn-header-icon-color: #FFFFFF;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-5448e244d .mcb-column-inner-5448e244d {
+            background-color: #0D16BD;
+            margin-right: 0px;
+            margin-left: 0px;
+            margin-bottom: 0px;
+            margin-top: 0px;
+            padding-right: 30px;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            padding-left: 30px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-2789vvp8 .mfn-icon-box .icon-wrapper .header-cart-count,
+        .mcb-section .mcb-wrap .mcb-item-2789vvp8 .mfn-icon-box .icon-wrapper .header-wishlist-count {
+            top: -9px;
+            right: -11px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-2789vvp8 .desc-wrapper {
+            font-size: 12px;
+            line-height: 13px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-2789vvp8 .mcb-column-inner-2789vvp8 {
+            padding-top: 30px;
+            padding-bottom: 30px;
+            padding-right: 20px;
+            padding-left: 20px;
+            background-color: #FFC107;
+            margin-right: 0px;
+            margin-left: 0px;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-2789vvp8 .icon-wrapper {
+            border-style: none;
+            --mfn-header-icon-color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap .mcb-item-2789vvp8 .mfn-icon-box .desc-wrapper {
+            color: #0D16BD;
+        }
+
+        .mcb-section .mcb-wrap-36beaf41d {
+            flex-grow: 1;
+        }
+
+        .mcb-section .mcb-wrap-36beaf41d .mcb-wrap-inner-36beaf41d {
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .mcb-section-9a630a195 .mcb-section-inner-9a630a195 {
+            align-items: center;
+        }
+
+        .mcb-section-9a630a195 {
+            padding-top: 0px;
+            padding-bottom: 0px;
+            background-color: rgba(255, 255, 255, 0);
+        }
+
+        .mcb-section-9a630a195.custom-width .mcb-section-inner-9a630a195 {
+            max-width: 1300px;
+        }
+
+        .mfn-header-tmpl .mcb-section-9a630a195 {
+            transition: background 0.3s;
+        }
+
+        .mcb-section-9a630a195 .mcb-background-overlay {
+            opacity: 0.3;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-image: url(wp-content/uploads/2024/12/1-2-scaled.webp#15861);
+        }
+
+        @media(max-width: 959px) {
+            .mcb-section .mcb-wrap .mcb-item-d80a2c46d .logo-wrapper {
+                align-items: center;
+            }
+
+            .mcb-section .mcb-wrap-6dff3907b {
+                flex-grow: 1;
+            }
+
+            .mcb-section .mcb-wrap-6dff3907b .mcb-wrap-inner-6dff3907b {
+                align-items: center;
+            }
+
+            .mcb-section .mcb-wrap-9295007ee {
+                flex-grow: 1;
+            }
+
+            .mcb-section .mcb-wrap-9295007ee .mcb-wrap-inner-9295007ee {
+                align-items: center;
+            }
+
+            .mcb-section .mcb-wrap-36beaf41d {
+                flex-grow: 1;
+            }
+
+            .mcb-section .mcb-wrap-36beaf41d .mcb-wrap-inner-36beaf41d {
+                align-items: center;
+            }
+
+            .mcb-section-9a630a195 .mcb-section-inner-9a630a195 {
+                align-items: center;
+            }
+
+            .mcb-section-9a630a195 {
+                padding-left: 30px;
+            }
+        }
+
+        @media(max-width: 767px) {
+            .mcb-section .mcb-wrap .mcb-item-d80a2c46d .logo-wrapper {
+                align-items: center;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-d80a2c46d {
+                flex: 0 0 125px;
+            }
+
+            .mcb-section .mcb-wrap-6dff3907b {
+                flex-grow: 1;
+            }
+
+            .mcb-section .mcb-wrap-6dff3907b .mcb-wrap-inner-6dff3907b {
+                justify-content: space-between;
+            }
+
+            .mcb-section .mcb-wrap-9295007ee {
+                flex-grow: 1;
+            }
+
+            .mcb-section .mcb-wrap-9295007ee .mcb-wrap-inner-9295007ee {
+                align-items: center;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar {
+                background-image: url(beta/wp-content/uploads/2024/08/Untitled-2080-x-2080-px-1.png#15009);
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-menu>li>a {
+                font-weight: 600;
+                font-size: 16px;
+                box-shadow: 0 0 0 0 0;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-menu-burger {
+                padding-top: 0px;
+                padding-right: 0px;
+                padding-bottom: 0px;
+                padding-left: 0px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-icon-box .icon-wrapper {
+                --mfn-header-menu-icon-size: 43px;
+                width: 47px;
+                height: 72px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-tmpl-menu-sidebar-wrapper {
+                padding-top: 10px;
+                padding-bottom: 10px;
+                padding-right: 10px;
+                padding-left: 10px;
+            }
+
+            .mcb-section .mcb-wrap .mcb-item-a87db5f17 .mfn-header-tmpl-menu-sidebar .mfn-header-menu li .mfn-submenu {
+                font-size: 13px;
+            }
+
+            .mcb-section .mcb-wrap-36beaf41d {
+                flex-grow: 1;
+            }
+
+            .mcb-section .mcb-wrap-36beaf41d .mcb-wrap-inner-36beaf41d {
+                align-items: center;
+            }
+
+            .mcb-section-9a630a195 {
+                padding-right: 0px;
+             
+            }
+
+            .mcb-section-9a630a195 .mcb-section-inner-9a630a195 {
+                justify-content: flex-start;
+                align-items: stretch;
+            }
+        }
+    </style>
+    <style id='mfn-custom-inline-css' type='text/css'>
+        #Top_bar:not(.is-sticky) {
+            border-bottom: 1px solid #ffdbc6;
+        }
+    </style>
+    <style id='rocket-lazyload-inline-css' type='text/css'>
+        .rll-youtube-player {
+            position: relative;
+            padding-bottom: 56.23%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .rll-youtube-player:focus-within {
+            outline: 2px solid currentColor;
+            outline-offset: 5px;
+        }
+
+        .rll-youtube-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            background: 0 0
+        }
+
+        .rll-youtube-player img {
+            bottom: 0;
+            display: block;
+            left: 0;
+            margin: auto;
+            max-width: 100%;
+            width: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            border: none;
+            height: auto;
+            -webkit-transition: .4s all;
+            -moz-transition: .4s all;
+            transition: .4s all
+        }
+
+       
+        .rll-youtube-player .play {
+            height: 100%;
+            width: 100%;
+            left: 0;
+            top: 0;
+            position: absolute;
+            background: url(wp-content/plugins/wp-rocket/assets/img/youtube.png) no-repeat center;
+            background-color: transparent !important;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+    <style id="kadence_blocks_palette_css">
+        :root .has-kb-palette-7-color {
+            color: #0D16BD
+        }
+
+        :root .has-kb-palette-7-background-color {
+            background-color: #0D16BD
+        }
+
+        :root .has-kb-palette-8-color {
+            color: #888888
+        }
+
+        :root .has-kb-palette-8-background-color {
+            background-color: #888888
+        }
+
+        :root .has-kb-palette-8-color {
+            color: #888888
+        }
+
+        :root .has-kb-palette-8-background-color {
+            background-color: #888888
+        }
+    </style>
+   
+
+
+    <meta name="p:domain_verify" content="f7142d93e2a2b8ac5459f76d6480fcae" />
+
+   
+
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <meta name="generator"
+        content="Powered by Slider Revolution 6.7.19 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface." />
+    <link rel="icon"
+        href="wp-content/uploads/2024/07/logo.png"
+        sizes="32x32" />
+    <link rel="icon"
+        href="wp-content/uploads/2024/07/logo.png"
+        sizes="192x192" />
+    <link rel="apple-touch-icon"
+        href="wp-content/uploads/2024/07/logo.png" />
+    <meta name="msapplication-TileImage"
+        content="wp-content/uploads/2024/07/logo.png" />
+    
+    <style type="text/css" id="wp-custom-css">
+        /* Contact Form Styling */
+        #contact-form-section {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            box-sizing: border-box;
+        }
+
+        #contact-form-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        #contact-form-section input[type="text"],
+        #contact-form-section input[type="tel"],
+        #contact-form-section input[type="email"],
+        #contact-form-section select,
+        #contact-form-section textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #000 !important;
+            /* Ensure text is black */
+            background-color: #f9f9f9;
+            /* Light background for inputs */
+            box-sizing: border-box;
+        }
+
+        #contact-form-section input[type="text"]:focus,
+        #contact-form-section input[type="tel"]:focus,
+        #contact-form-section input[type="email"]:focus,
+        #contact-form-section select:focus,
+        #contact-form-section textarea:focus {
+            border-color: #0D16BD;
+        }
+
+        /* Placeholder Styling */
+        #contact-form-section input[type="text"]::placeholder,
+        #contact-form-section input[type="tel"]::placeholder,
+        #contact-form-section input[type="email"]::placeholder,
+        #contact-form-section textarea::placeholder {
+            color: #666;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        /* Styling for Textareas */
+        #contact-form-section textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        #contact-form-section input[type="submit"] {
+            background-color: #0D16BD;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        #contact-form-section input[type="submit"]:hover {
+            background-color: #FFB706;
+        }
+
+        /* Responsive Design for Smaller Screens */
+        @media (max-width: 600px) {
+            #contact-form-section {
+                padding: 15px;
+            }
+
+            #contact-form-section input[type="submit"] {
+                font-size: 14px;
+            }
+
+            #contact-form-section textarea {
+                height: 100px;
+            }
+        }
+
+        #Subheader {
+            background-color: #0D16BD !important;
+            /* Green background color */
+            background-size: cover !important;
+            /* Make the background cover the full area */
+            background-position: center !important;
+            /* Center the background */
+            background-repeat: no-repeat !important;
+            /* Prevent background repeat */
+            padding: 150px 20px !important;
+            /* Add padding around the content */
+            color: #fff !important;
+            /* Set text color to white */
+            height: 60vh;
+            /* Set the height to 60% of the viewport height */
+            width: 100%;
+            /* Full width */
+            display: flex;
+            /* Use Flexbox to align items */
+            align-items: center;
+            /* Vertically center content */
+            justify-content: center;
+            /* Horizontally center content */
+            text-align: center;
+            /* Center text inside the element */
+            box-sizing: border-box;
+            /* Include padding in width and height calculations */
+        }
+
+        #Subheader h1.title {
+            color: #fff !important;
+            /* Set title color to white */
+            font-size: 3.5em !important;
+            /* Set font size to 3.5em */
+            margin: 0;
+            /* Remove default margin for better centering */
+        }
+
+
+        /* Contact Form 7 custom styles */
+        .wpcf7-form label {
+            font-weight: bold;
+            color: #2F324A;
+        }
+
+        .wpcf7-form input[type="text"],
+        .wpcf7-form input[type="tel"],
+        .wpcf7-form input[type="email"],
+        .wpcf7-form select,
+        .wpcf7-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            color: #000 !important;
+            /* Ensure text inside inputs is black */
+            background-color: #fff;
+        }
+
+        .wpcf7-form input[type="text"]:focus,
+        .wpcf7-form input[type="email"]:focus,
+        .wpcf7-form input[type="tel"]:focus,
+        .wpcf7-form select:focus,
+        .wpcf7-form textarea:focus {
+            border-color: #2F324A;
+        }
+
+        .wpcf7-form input[type="submit"] {
+            background-color: #2F324A;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .wpcf7-form input[type="submit"]:hover {
+            background-color: #0D16BD;
+        }
+
+        .wpcf7-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Change default link color */
+        a {
+            color: #0D16BD;
+        }
+
+        /* Change link hover color */
+        a:hover {
+            color: #000;
+        }
+
+        ::selection {
+            background-color: rgba(0, 123, 255, 0.3);
+            /* Transparent blue background */
+            color: #000;
+            /* Black text color */
+        }
+
+        ::-moz-selection {
+            background-color: rgba(0, 123, 255, 0.3);
+            /* For Mozilla browsers */
+            color: #000;
+        }
+
+        /* Styling for Free Trial Form */
+        .free-trial-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .free-trial-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .free-trial-form input[type="text"],
+        .free-trial-form input[type="tel"],
+        .free-trial-form input[type="email"],
+        .free-trial-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #000;
+            background-color: #fff;
+        }
+
+        /* Styling for Free Trial Form */
+        .free-trial-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .free-trial-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .free-trial-form input[type="text"],
+        .free-trial-form input[type="tel"],
+        .free-trial-form input[type="email"],
+        .free-trial-form select,
+        .free-trial-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #000;
+            background-color: #fff;
+        }
+
+        /* Placeholder Styling */
+        .free-trial-form input[type="text"]::placeholder,
+        .free-trial-form input[type="tel"]::placeholder,
+        .free-trial-form input[type="email"]::placeholder,
+        .free-trial-form textarea::placeholder {
+            color: #666;
+            /* Placeholder color */
+            font-style: italic;
+            font-size: 14px;
+        }
+
+
+
+        /* Submit Button */
+        .free-trial-form input[type="submit"] {
+            background-color: #0D16BD;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .free-trial-form input[type="submit"]:hover {
+            background-color: #FFB706;
+        }
+
+        /* Responsive Design for Smaller Screens */
+        @media (max-width: 600px) {
+            .free-trial-form {
+                padding: 15px;
+            }
+
+            .free-trial-form input[type="submit"] {
+                font-size: 14px;
+            }
+        }
+
+        #Subheader {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .column .one h1 {
+            align-items: center;
+        }
+
+
+
+
+
+
+
+
+
+
+
+        
+    </style>
+    <noscript>
+        <style id="rocket-lazyload-nojs-css">
+            .rll-youtube-player,
+            [data-lazy-src] {
+                display: none !important;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body
+    class="wp-singular page-template-default page page-id-185 wp-custom-logo wp-theme-betheme woocommerce-block-theme-has-button-styles mfn-header-template mfn-footer-default  color-gold content-brightness-light input-brightness-light style-default button-animation-fade layout-full-width no-shadows subheader-transparent subheader-both-center responsive-overflow-x-mobile mobile-tb-center mobile-side-slide mobile-mini-mr-ll tablet-sticky mobile-sticky mobile-header-mini mobile-icon-user-ss mobile-icon-wishlist-ss mobile-icon-search-ss mobile-icon-wpml-ss mobile-icon-action-ss be-page-185 be-reg-275">
+
+
+
+    <!-- mfn_hook_top --><!-- mfn_hook_top -->
+
+
+    <div id="Wrapper">
+
+        <header id="mfn-header-template" data-id="170" data-mobile-type="" data-type=""
+            class="mfn-header-tmpl mfn-header-main mfn-header-tmpl-default">
+            <div class="mfn-builder-content mfn-header-tmpl-builder">
+                <section
+                    class="section mcb-section mfn-default-section mcb-section-9a630a195 mcb-header-section close-button-right custom-width show-on-scroll"
+                    >
+                    <div class="mcb-background-overlay"></div>
+                    <div class="section_wrapper mfn-wrapper-for-wraps mcb-section-inner mcb-section-inner-9a630a195">
+                        <div class="wrap mcb-wrap mcb-wrap-6dff3907b mcb-header-wrap one-third tablet-one-third laptop-one-third mobile-one clearfix"
+                            data-desktop-col="one-third" data-laptop-col="laptop-one-third"
+                            data-tablet-col="tablet-one-third" data-mobile-col="mobile-one" >
+                            <div
+                                class="mcb-wrap-inner mcb-wrap-inner-6dff3907b mfn-module-wrapper mfn-wrapper-for-wraps">
+                                <div class="mcb-wrap-background-overlay"></div>
+                                <div class="column mcb-column mcb-item-d80a2c46d one laptop-one tablet-one mobile-one column_header_logo mfn-item-custom-width"
+                                    >
+                                    <div
+                                        class="mcb-column-inner mfn-module-wrapper mcb-column-inner-d80a2c46d mcb-item-header_logo-inner">
+                                        <a class="logo-wrapper" href="https://onlinequranstar.com"><img
+                                                    src="wp-content/uploads/2024/07/logo.png"
+                                                    alt="Islam Seeds Logo"
+                                                    width="500" height="500"></noscript></a></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wrap mcb-wrap mcb-wrap-9295007ee mcb-header-wrap one-third tablet-one-third laptop-one-third mobile-one  hide-mobile clearfix"
+                            data-desktop-col="one-third" data-laptop-col="laptop-one-third"
+                            data-tablet-col="tablet-one-third" data-mobile-col="mobile-one" >
+                            <div
+                                class="mcb-wrap-inner mcb-wrap-inner-9295007ee mfn-module-wrapper mfn-wrapper-for-wraps">
+                                <div class="mcb-wrap-background-overlay"></div>
+                                <div class="column mcb-column mcb-item-3db808668 one laptop-one tablet-one mobile-one column_header_menu mfn-item-inline"
+                                    >
+                                    <div
+                                        class="mcb-column-inner mfn-module-wrapper mcb-column-inner-3db808668 mcb-item-header_menu-inner">
+                                        <ul id="menu-main-menu"
+                                            class="mfn-header-menu mfn-header-mainmenu mfn-menu-align-flex-start mfn-menu-tablet-align-center mfn-menu-mobile-align-center mfn-menu-icon-left mfn-menu-separator-off mfn-menu-submenu-on-hover mfn-menu-dropdown-pointer mfn-menu-dropdown-pointer-left">
+                                            <li id="menu-item-7"
+                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-7 mfn-menu-li">
+                                                <a href="index.html" class="mfn-menu-link"><span
+                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                            class="menu-label">Home</span></span><span
+                                                        class="menu-sub mfn-menu-subicon"><i
+                                                            class="icon-down-dir"></i></span></a><span
+                                                    class="mfn-dropdown-pointer"></span></li>
+                                            <li id="menu-item-18"
+                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-18 mfn-menu-li">
+                                                <a href="courses.html" class="mfn-menu-link"><span
+                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                            class="menu-label">Courses</span></span><span
+                                                        class="menu-sub mfn-menu-subicon"><i
+                                                            class="icon-down-dir"></i></span></a><span
+                                                    class="mfn-dropdown-pointer"></span>
+                                                <ul class="sub-menu mfn-submenu">
+                                                    <li id="menu-item-14791"
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14791 mfn-menu-li">
+                                                        <a href="qaidaforbeginners.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Qaida For Beginners/span></span><span
+                                                                class="menu-sub mfn-menu-sub-subicon"><i
+                                                                    class="fas fa-arrow-right"></i></span></a><span
+                                                            class="mfn-dropdown-pointer"></span></li>
+                                                    <li id="menu-item-14791"
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14791 mfn-menu-li">
+                                                        <a href="quran-translation.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Quran
+                                                                    Translation</span></span><span
+                                                                class="menu-sub mfn-menu-sub-subicon"><i
+                                                                    class="fas fa-arrow-right"></i></span></a><span
+                                                            class="mfn-dropdown-pointer"></span></li>
+                                                    <li id="menu-item-14792"
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14792 mfn-menu-li">
+                                                        <a href="quran-memorization-and-tafseer.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Quran Memorization and
+                                                                    Tafseer</span></span><span
+                                                                class="menu-sub mfn-menu-sub-subicon"><i
+                                                                    class="fas fa-arrow-right"></i></span></a><span
+                                                            class="mfn-dropdown-pointer"></span></li>
+                                                    <li id="menu-item-14789"
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14789 mfn-menu-li">
+                                                        <a href="basic-islamic-education-and-daily-supplications-duas.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Basic Islamic education and Daily
+                                                                    Supplications (duas)</span></span><span
+                                                                class="menu-sub mfn-menu-sub-subicon"><i
+                                                                    class="fas fa-arrow-right"></i></span></a><span
+                                                            class="mfn-dropdown-pointer"></span></li>
+                                                    <li id="menu-item-14790"
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14790 mfn-menu-li">
+                                                        <a href="tajweed-and-tarteel-course-2.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Tajweed and Tarteel
+                                                                    Courses</span></span><span
+                                                                class="menu-sub mfn-menu-sub-subicon"><i
+                                                                    class="fas fa-arrow-right"></i></span></a><span
+                                                            class="mfn-dropdown-pointer"></span></li>
+                                                    <li id="menu-item-14793"
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14793 mfn-menu-li">
+                                                        <a href="for-beginners-quran-reading-with-tajweed.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">For beginners: Quran reading with
+                                                                    Tajweed</span></span><span
+                                                                class="menu-sub mfn-menu-sub-subicon"><i
+                                                                    class="fas fa-arrow-right"></i></span></a><span
+                                                            class="mfn-dropdown-pointer"></span></li>
+                                                </ul>
+                                            </li>
+                                            <li id="menu-item-189"
+                                                class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-185 current_page_item menu-item-189 mfn-menu-li">
+                                                <a href="pricing.html" aria-current="page"
+                                                    class="mfn-menu-link"><span
+                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                            class="menu-label">Pricing</span></span><span
+                                                        class="menu-sub mfn-menu-subicon"><i
+                                                            class="icon-down-dir"></i></span></a><span
+                                                    class="mfn-dropdown-pointer"></span></li>
+                                            <li id="menu-item-16"
+                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-16 mfn-menu-li">
+                                                <a href="contact-us.html"
+                                                    class="mfn-menu-link"><span
+                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                            class="menu-label">Contact us</span></span><span
+                                                        class="menu-sub mfn-menu-subicon"><i
+                                                            class="icon-down-dir"></i></span></a><span
+                                                    class="mfn-dropdown-pointer"></span></li>
+                                            <li id="menu-item-15423"
+                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15423 mfn-menu-li">
+                                                <a href="resources.html"
+                                                    class="mfn-menu-link"><span
+                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                            class="menu-label">Resources</span></span><span
+                                                        class="menu-sub mfn-menu-subicon"><i
+                                                            class="icon-down-dir"></i></span></a><span
+                                                    class="mfn-dropdown-pointer"></span></li>
+                                                     <div class="mcb-column-inner mfn-module-wrapper mcb-column-inner-4cfd97639 mcb-item-button-inner"
+                                                        style="margin-left: 70px; color: #0D16BD;">
+                                                        <a class="button popmake-15927	 button_size_2"
+                                                            href="book-trail.html" id="15943" title="">
+                                                            <span class="button_label">Book Free Trial Class</span></a>
+                                                    </div>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wrap mcb-wrap mcb-wrap-36beaf41d mcb-header-wrap one tablet-one laptop-one mobile-one clearfix"
+                            data-desktop-col="one" data-laptop-col="laptop-one" data-tablet-col="tablet-one"
+                            data-mobile-col="mobile-one" >
+                            <div
+                                class="mcb-wrap-inner mcb-wrap-inner-36beaf41d mfn-module-wrapper mfn-wrapper-for-wraps">
+                                <div class="mcb-wrap-background-overlay"></div>
+                                <div class="column mcb-column mcb-item-a87db5f17 one laptop-one tablet-one mobile-one column_header_burger mfn-item-inline  hide-desktop hide-laptop hide-laptop hide-laptop hide-laptop hide-laptop hide-laptop hide-tablet"
+                                    >
+                                    <div
+                                        class="mcb-column-inner mfn-module-wrapper mcb-column-inner-a87db5f17 mcb-item-header_burger-inner">
+                                        <a data-nav="menu-main-menu" href="#"
+                                            class="mfn-icon-box mfn-header-menu-burger mfn-icon-box-top mfn-icon-box-center mfn-header-menu-toggle mfn-header-classic-mobile-menu-toggle mfn-icon-box-empty-desc"
+                                            title="&lt;a href=&quot;#&quot; class=&quot;mfn-icon-box&quot; aria-label=&quot;Open Navigation Menu&quot;&gt;&lt;/a&gt;">
+                                            <div class="icon-wrapper"><i class="icon-menu" aria-hidden="true"></i></div>
+                                        </a>
+                                        <div
+                                            class="mfn-header-tmpl-menu-sidebar mfn-header-tmpl-menu-sidebar-center mfn-header-classic-mobile-menu-close-icon-hidden mfn-header-classic-mobile-menu">
+                                            <div class="mfn-header-tmpl-menu-sidebar-wrapper"><span
+                                                    class="mfn-close-icon mfn-header-menu-toggle"><span
+                                                        class="icon">&#10005;</span></span>
+                                                <ul id="menu-main-menu-1"
+                                                    class="mfn-header-menu mfn-menu-align-flex-start mfn-menu-tablet-align-flex-start mfn-menu-mobile-align-flex-start mfn-items-align-top mfn-menu-icon-top mfn-menu-separator-off mfn-menu-icon-rotate mfn-menu-submenu-on-click mfn-menu-submenu-show-fade-in">
+                                                    <li
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-7 mfn-menu-li">
+                                                        <a href="index.html" class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Home</span></span><span
+                                                                class="menu-sub mfn-menu-subicon"><i
+                                                                    class="fas fa-arrow-down"></i></span></a></li>
+                                                    <li
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-18 mfn-menu-li">
+                                                        <a href="courses.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Courses</span></span><span
+                                                                class="menu-sub mfn-menu-subicon"><i
+                                                                    class="fas fa-arrow-down"></i></span></a>
+                                                        <ul class="sub-menu mfn-submenu">
+                                                            <li
+                                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14791 mfn-menu-li">
+                                                                <a href="qaidaforbeginners.html"
+                                                                    class="mfn-menu-link"><span
+                                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                            class="menu-label">Qaida For Beginners</span></span><span
+                                                                        class="menu-sub mfn-menu-sub-subicon"><i
+                                                                            class="fas fa-arrow-right"></i></span></a>
+                                                            </li>
+                                                            <li
+                                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14791 mfn-menu-li">
+                                                                <a href="quran-translation.html"
+                                                                    class="mfn-menu-link"><span
+                                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                            class="menu-label">Quran
+                                                                            Translation</span></span><span
+                                                                        class="menu-sub mfn-menu-sub-subicon"><i
+                                                                            class="fas fa-arrow-right"></i></span></a>
+                                                            </li>
+                                                            <li
+                                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14792 mfn-menu-li">
+                                                                <a href="quran-memorization-and-tafseer.html"
+                                                                    class="mfn-menu-link"><span
+                                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                            class="menu-label">Quran Memorization and
+                                                                            Tafseer</span></span><span
+                                                                        class="menu-sub mfn-menu-sub-subicon"><i
+                                                                            class="fas fa-arrow-right"></i></span></a>
+                                                            </li>
+                                                            <li
+                                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14789 mfn-menu-li">
+                                                                <a href="basic-islamic-education-and-daily-supplications-duas.html"
+                                                                    class="mfn-menu-link"><span
+                                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                            class="menu-label">Basic Islamic education
+                                                                            and Daily Supplications
+                                                                            (duas)</span></span><span
+                                                                        class="menu-sub mfn-menu-sub-subicon"><i
+                                                                            class="fas fa-arrow-right"></i></span></a>
+                                                            </li>
+                                                            <li
+                                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14790 mfn-menu-li">
+                                                                <a href="tajweed-and-tarteel-course-2.html"
+                                                                    class="mfn-menu-link"><span
+                                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                            class="menu-label">Tajweed and Tarteel
+                                                                            Courses</span></span><span
+                                                                        class="menu-sub mfn-menu-sub-subicon"><i
+                                                                            class="fas fa-arrow-right"></i></span></a>
+                                                            </li>
+                                                            <li
+                                                                class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14793 mfn-menu-li">
+                                                                <a href="for-beginners-quran-reading-with-tajweed.html"
+                                                                    class="mfn-menu-link"><span
+                                                                        class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                        class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                            class="menu-label">For beginners: Quran
+                                                                            reading with Tajweed</span></span><span
+                                                                        class="menu-sub mfn-menu-sub-subicon"><i
+                                                                            class="fas fa-arrow-right"></i></span></a>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-185 current_page_item menu-item-189 mfn-menu-li">
+                                                        <a href="pricing.html" aria-current="page"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Pricing</span></span><span
+                                                                class="menu-sub mfn-menu-subicon"><i
+                                                                    class="fas fa-arrow-down"></i></span></a></li>
+                                                    <li
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-16 mfn-menu-li">
+                                                        <a href="contact-us.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Contact us</span></span><span
+                                                                class="menu-sub mfn-menu-subicon"><i
+                                                                    class="fas fa-arrow-down"></i></span></a></li>
+                                                   
+                                                    <li
+                                                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15423 mfn-menu-li">
+                                                        <a href="resources.html"
+                                                            class="mfn-menu-link"><span
+                                                                class="menu-item-helper mfn-menu-item-helper"></span><span
+                                                                class="label-wrapper mfn-menu-label-wrapper"><span
+                                                                    class="menu-label">Resources</span></span><span
+                                                                class="menu-sub mfn-menu-subicon"><i
+                                                                    class="fas fa-arrow-down"></i></span></a></li>
+
+                                                                    <div class="mcb-column-inner mfn-module-wrapper mcb-column-inner-4cfd97639 mcb-item-button-inner"
+                                                        style="margin-left: 70px; color: #0D16BD;">
+                                                        <a class="button popmake-15927	 button_size_2"
+                                                            href="book-trail.html" id="15943" title="">
+                                                            <span class="button_label">Book Free Trial Class</span></a>
+                                                    </div>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="column mcb-column mcb-item-5448e244d one laptop-one tablet-one mobile-one column_header_icon mfn-item-inline  hide-mobile"
+                                    >
+                                    <div
+                                        class="mcb-column-inner mfn-module-wrapper mcb-column-inner-5448e244d mcb-item-header_icon-inner">
+                                        <div class="search_wrapper">
+                                            <form method="get" class="form-searchform"
+                                                action="">
+
+
+                                                <svg class="icon_search" width="26" viewBox="0 0 26 26"
+                                                    aria-label="search icon">
+                                                    <defs>
+                                                        <style>
+                                                            .path {
+                                                                fill: none;
+                                                                stroke: #000;
+                                                                stroke-miterlimit: 10;
+                                                                stroke-width: 1.5px;
+                                                            }
+                                                        </style>
+                                                    </defs>
+                                                    <circle class="path" cx="11.35" cy="11.35" r="6"></circle>
+                                                    <line class="path" x1="15.59" y1="15.59" x2="20.65" y2="20.65">
+                                                    </line>
+                                                </svg>
+                                                <span class="mfn-close-icon icon_close" tabindex="0"><span
+                                                        class="icon">✕</span></span>
+
+
+                                                <input type="text" class="field" name="s" autocomplete="off"
+                                                    placeholder="Enter your search" aria-label="Enter your search" />
+                                                <input type="submit" class="display-none" value=""
+                                                    aria-label="Search" />
+
+                                            </form>
+                                        </div><a href="#"
+                                            class="mfn-icon-box mfn-header-icon-box mfn-icon-box-top mfn-icon-box-center mfn-header-search-link mfn-search-button mfn-searchbar-toggle"
+                                            title="">
+                                            <div class="icon-wrapper"><i class="icon-search" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="desc-wrapper ">Search</div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="column mcb-column mcb-item-2789vvp8 one laptop-one tablet-one mobile-one column_header_icon mfn-item-inline"
+                                    >
+                                    <div
+                                        class="mcb-column-inner mfn-module-wrapper mcb-column-inner-2789vvp8 mcb-item-header_icon-inner">
+                                        <a href="book-trail.html"
+                                            class="mfn-icon-box mfn-header-icon-box mfn-icon-box-top mfn-icon-box-center mfn-header-link"
+                                            title="">
+                                            <div class="icon-wrapper"><i class="icon-call" aria-hidden="true"></i></div>
+                                            <div class="desc-wrapper ">Free Trial</div>
+                                        </a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </header>
+
+
+
+
+
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #0D16BD;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        /* Banner Section */
+        .banner {
+           background: linear-gradient(135deg, rgba(41, 39, 39, 0.85) 10%, rgba(47, 39, 117, 0.75) 100%),
+                        url('wp-content/uploads/2024/07/banner1.jpg');
+                         background-position: center;
+            background-repeat: no-repeat;
+            background-size: auto;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .banner h1 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .banner p {
+            color: white;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #FFC107;
+            color: #0D16BD;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            background-color: #0D16BD;
+            color: #FFC107;
+        }
+        
+        /* Content Section */
+        .content-section {
+            background-color: white;
+            padding: 60px 0;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .content-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+            animation: fadeInLeft 1s ease;
+        }
+        
+        .content-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .content-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .content-text {
+            animation: fadeInRight 1s ease;
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: #f5f7fa;
+            padding: 60px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid #0D16BD;
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .feature-card:nth-child(1) { animation-delay: 0.3s; }
+        .feature-card:nth-child(2) { animation-delay: 0.6s; }
+        .feature-card:nth-child(3) { animation-delay: 0.9s; }
+        .feature-card:nth-child(4) { animation-delay: 1.2s; }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-top-color: #FFC107;
+        }
+        
+        .feature-card h3 {
+            color: #0D16BD;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-card h3 i {
+            margin-right: 10px;
+            color: #FFC107;
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            background-color: white;
+            padding: 60px 0;
+        }
+        
+        .benefit-item {
+            display: flex;
+            margin-bottom: 30px;
+            animation: fadeInLeft 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .benefit-item:nth-child(1) { animation-delay: 0.3s; }
+        .benefit-item:nth-child(2) { animation-delay: 0.6s; }
+        .benefit-item:nth-child(3) { animation-delay: 0.9s; }
+        .benefit-item:nth-child(4) { animation-delay: 1.2s; }
+        
+        .benefit-icon {
+            flex: 0 0 60px;
+            height: 60px;
+            background-color: #0D16BD;
+            color: #FFC107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 20px;
+        }
+        
+        .benefit-content h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(24, 22, 22, 0.85) 10%, rgba(63, 49, 194, 0.75) 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta-section h2 {
+            color: #ffffff;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .offer-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 40px auto 0;
+            animation: fadeInUp 1s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .offer-box h4 {
+            color: #FFC107;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .offer-box h4 i {
+            margin-right: 10px;
+        }
+        
+        /* Check List */
+        .check-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .check-list li {
+            padding: 10px 0 10px 40px;
+            position: relative;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .check-list li:nth-child(1) { animation-delay: 0.3s; }
+        .check-list li:nth-child(2) { animation-delay: 0.6s; }
+        .check-list li:nth-child(3) { animation-delay: 0.9s; }
+        .check-list li:nth-child(4) { animation-delay: 1.2s; }
+        
+        .check-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: #FFC107;
+            background-color: #0D16BD;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            section {
+                padding: 40px 0;
+            }
+            
+            .banner {
+                padding: 80px 0;
+            }
+            
+            .banner h1 {
+                font-size: 2rem;
+            }
+            
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-image {
+                order: -1;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .banner {
+                padding: 60px 0;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+            
+            .benefit-item {
+                flex-direction: column;
+            }
+            
+            .benefit-icon {
+                margin-bottom: 15px;
+                margin-right: 0;
+            }
+        }
+    </style>
+
+    <!-- Banner Section -->
+    <section class="banner">
+        <div class="container">
+            <h1>Master Quran Recitation with Tajweed & Tarteel</h1>
+            <p>Learn to recite the Quran with proper pronunciation, rhythm, and melody as taught by the Prophet Muhammad (PBUH)</p>
+            <a href="#enroll" class="btn">Start Free 3-Day Trial</a>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="two-columns">
+                <div class="content-text">
+                    <h2>The Art of Beautiful Quran Recitation</h2>
+                    <p>Tajweed is the science of reciting the Quran with proper pronunciation, while Tarteel refers to the measured, rhythmic recitation that brings out the Quran's spiritual essence. Together, they form the perfect method of Quranic recitation as practiced by the Prophet Muhammad (PBUH).</p>
+                    
+                    <h3>Course Objectives</h3>
+                    <p>Our Tajweed & Tarteel course is designed to help you:</p>
+                    <ul class="check-list">
+                        <li>Master the correct pronunciation of every Arabic letter from its proper articulation point</li>
+                        <li>Understand and apply all Tajweed rules including Ikhfa, Idgham, and Qalqalah</li>
+                        <li>Develop a beautiful, melodious recitation style (Tarteel)</li>
+                        <li>Build confidence in your Quran recitation abilities</li>
+                    </ul>
+                </div>
+                
+                <div class="content-image">
+                    <img src="wp-content/uploads/2024/07/tajweedandtarteel.png" alt="Tajweed & Tarteel Course">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 style="text-align: center;">Why Tajweed & Tarteel Matter</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 30px;">Proper recitation preserves the Quran's divine message and enhances your spiritual connection</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><i class="fas fa-microphone-alt"></i> Correct Pronunciation</h3>
+                    <p>Learn the precise articulation points (Makharij) for each Arabic letter to recite the Quran as it was revealed.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><i class="fas fa-book-quran"></i> Tajweed Rules</h3>
+                    <p>Master essential rules like Noon Sakinah, Meem Sakinah, Madd, and more for perfect recitation.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><i class="fas fa-music"></i> Melodious Tarteel</h3>
+                    <p>Develop a beautiful rhythmic recitation that honors the Quran's divine nature and enhances memorization.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><i class="fas fa-user-check"></i> Practical Application</h3>
+                    <p>Receive personalized feedback from qualified teachers to perfect your recitation skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 style="text-align: center;">What You'll Learn</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 40px;">Our comprehensive curriculum covers all aspects of proper Quran recitation</p>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Arabic Phonetics</h3>
+                    <p>Understand the unique characteristics of each Arabic letter and how to pronounce them correctly from their articulation points.</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Tajweed Rules</h3>
+                    <p>Master all essential Tajweed rules including Ikhfa (concealment), Idgham (merging), Iqlab (conversion), and Qalqalah (echoing).</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-wave-square"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Rhythm & Melody</h3>
+                    <p>Learn the art of Tarteel - the measured, rhythmic recitation that brings out the Quran's beauty and spiritual power.</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="benefit-content">
+                    <h3>Practical Recitation</h3>
+                    <p>Apply what you learn through guided practice sessions with immediate feedback from certified instructors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="enroll">
+        <div class="container">
+            <h2>Begin Your Tajweed Journey Today</h2>
+            <p>Join thousands of students who have transformed their Quran recitation through our proven teaching methodology</p>
+            
+            <a href="book-trail.html" class="btn" style="background-color: #FFC107; color: #0D16BD;">
+                <i class="fas fa-calendar-check"></i> Enroll Now
+            </a>
+            
+            <div class="offer-box">
+                <h4><i class="fas fa-gift"></i> Special Offer</h4>
+                <p>Sign up today and get <strong style="color: #fcb900;">3 days of free trial classes</strong> to experience our teaching approach with no obligation</p>
+            </div>
+        </div>
+    </section>
+
+     <style>
+        .whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 70px;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            content: 'How can I help you? :)';
+        }
+        
+        .tooltip {
+            position: absolute;
+            right: 70px;
+            background: white;
+            color: #333;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .whatsapp-button:hover .tooltip {
+            opacity: 1;
+        }
+        
+        .whatsapp-icon {
+            width: 30px;
+            height: 30px;
+            display: inline-block;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+    </style>
+
+<button class="whatsapp-button" onclick="openWhatsApp()">
+    <i class="fab fa-whatsapp" style="font-size: 30px;"></i>
+    <span class="tooltip">How can I help you? :)</span>
+</button>
+    <!-- Your website content here -->
+    
+  
+    
+    <script>
+        function openWhatsApp() {
+            const phoneNumber = '923121106477';
+            const defaultMessage = 'Assalam o Alaikum, How can i enroll?';
+            
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const formattedNumber = phoneNumber.replace(/\D/g, '');
+            
+            if (isMobile) {
+                window.location.href = `whatsapp://send?phone=${formattedNumber}&text=${encodeURIComponent(defaultMessage)}`;
+            } else {
+                window.open(`https://web.whatsapp.com/send?phone=${formattedNumber}&text=${encodeURIComponent(defaultMessage)}`, '_blank');
+            }
+        }
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.feature-card, .benefit-item, .check-list li');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0) translateX(0)';
+                    }
+                });
+            };
+            
+            // Run on load
+            animateOnScroll();
+            
+            // Run on scroll
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+
+
+
+
+
+
+
+      
+        <!-- mfn_hook_content_before --><!-- mfn_hook_content_before -->
+
+
+       
+
+
+
+        <!-- mfn_hook_content_after --><!-- mfn_hook_content_after -->
+
+                <footer class="site-footer">
+            <div class="footer-container">
+                <!-- Footer Top Section -->
+                <div class="footer-top">
+                    <div class="footer-column logo-section">
+                        <div class="footer-logo">
+                            <a href="/">
+                                <img src="wp-content/uploads/2024/07/footer-logo.png" alt="Islam Seeds"
+                                    width="150" height="150">
+                            </a>
+                        </div>
+                        <div class="footer-about">
+                            <p>We are available 24/7, and the sign-up process is extremely simple! For all new students,
+                                we provide 3 days Free trial of Quran Classes.</p>
+                        </div>
+                        <div class="footer-social">
+                            <a href="https://www.facebook.com/IslamSeeds" aria-label="Facebook" target="_blank" rel="noopener">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                                </svg>
+                            </a>
+                            <a href="https://twitter.com/" aria-label="Twitter" target="_blank" rel="noopener">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                            </a>
+                            <a href="https://pinterest.com/" aria-label="Pinterest" target="_blank" rel="noopener">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor"
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.13 16.27c-.56-.12-1.09-.39-1.5-.82l-.8 3.2c-.13.52-.62.84-1.15.71-.52-.13-.84-.62-.71-1.15l.8-3.2c-.63-1.12-.92-2.4-.85-3.71.1-1.93 1.01-3.68 2.47-4.8 1.46-1.12 3.34-1.53 5.17-1.18 2.31.42 4.01 2.32 4.01 4.66 0 2.83-2.18 5.13-4.88 5.13-.76 0-1.5-.2-2.16-.58l-.8 3.2c-.13.52-.62.84-1.15.71-.52-.13-.84-.62-.71-1.15l.8-3.2c-.63-1.12-.92-2.4-.85-3.71.1-1.93 1.01-3.68 2.47-4.8 1.46-1.12 3.34-1.53 5.17-1.18 2.31.42 4.01 2.32 4.01 4.66 0 2.83-2.18 5.13-4.88 5.13-.76 0-1.5-.2-2.16-.58z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer-column footer-menu">
+                        <h4 class="footer-title">About Us</h4>
+                        <ul class="footer-nav">
+                            <li><a href="index.html">Home</a></li>
+                            <li class="menu-dropdown">
+                                <a href="courses.html">Courses</a>
+                                <ul class="submenu">
+                                    <li><a href="quran-translation/">Quran Translation</a></li>
+                                    <li><a href="quran-memorization-and-tafseer/">Quran Memorization and Tafseer</a>
+                                    </li>
+                                    <li><a href="basic-islamic-education-and-daily-supplications-duas/">Basic Islamic
+                                            education</a></li>
+                                    <li><a href="tajweed-and-tarteel-course-2/">Tajweed and Tarteel Courses</a></li>
+                                    <li><a href="for-beginners-quran-reading-with-tajweed/">Quran reading with
+                                            Tajweed</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="pricing.html">Pricing</a></li>
+                            <li><a href="resources.html">Contact Us</a></li>
+                            <li><a href="resources.html">Resources</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column contact-info">
+                        <h4 class="footer-title">Our Contacts</h4>
+                        <div class="contact-item">
+                            <img src="wp-content/uploads/2024/07/pakistan-flag-icon.svg" alt="PAK Flag" width="22"
+                                height="22">
+                            <span>+92 312 110 6477</span>
+                        </div>
+                        <div class="contact-item">
+                            <img src="wp-content/uploads/2024/07/pakistan-flag-icon.svg" alt="PAK Flag" width="22"
+                                height="22">
+                          <span>+92 324 515 4023</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-column support-info">
+                        <h4 class="footer-title">Our Support</h4>
+                        <div class="support-details">
+                            <p><a href="https://wa.me/03121106477" class="whatsapp-link" target="_blank"
+                                    rel="noopener">+92 312 110 6477</a></p>
+                                    <p><a href="https://wa.me/03245154023" class="whatsapp-link" target="_blank"
+                                    rel="noopener">+92 324 515 4023</a></p>
+                            <p><a href="mailto:info@onlinequranstar.com" class="email-link">info@onlinequranstar.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Bottom Section -->
+                <div class="footer-bottom">
+                    <div class="copyright">
+                        <p>&copy; 2025 Islam Seeds Online Quran Academy. All rights reserved</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <style>
+            /* Footer Base Styles */
+            :root {
+                --primary-color: #0D16BD;
+                --secondary-color: #fdca25;
+                --text-color: #333;
+                --light-gray: #f8f9fa;
+                --white: #ffffff;
+                --footer-bg: #1a1a2e;
+                --footer-text: #e6e6e6;
+                --footer-link: #ffffff;
+                --footer-hover: var(--secondary-color);
+            }
+
+            .site-footer {
+                background-color: var(--footer-bg);
+                color: var(--footer-text);
+                padding: 60px 0 20px;
+                line-height: 1.6;
+            }
+
+            .footer-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            /* Footer Top Section */
+            .footer-top {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            .footer-column {
+                flex: 1;
+                min-width: 200px;
+            }
+
+            .logo-section {
+                max-width: 300px;
+            }
+
+            .footer-logo img {
+                max-width: 150px;
+                height: auto;
+                margin-bottom: 20px;
+            }
+
+            .footer-about p {
+                margin-bottom: 20px;
+                color: var(--footer-text);
+            }
+
+            .footer-social {
+                display: flex;
+                gap: 15px;
+            }
+
+            .footer-social a {
+                color: var(--footer-link);
+                transition: color 0.3s ease;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+            }
+
+            .footer-social a:hover {
+                color: var(--footer-hover);
+                background-color: rgba(253, 202, 37, 0.2);
+            }
+
+            .footer-social svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            /* Footer Navigation */
+            .footer-title {
+                color: var(--white);
+                font-size: 1.2rem;
+                margin-bottom: 20px;
+                font-weight: 600;
+                position: relative;
+                padding-bottom: 10px;
+            }
+
+            .footer-title::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 40px;
+                height: 2px;
+                background-color: var(--secondary-color);
+            }
+
+            .footer-nav {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .footer-nav li {
+                margin-bottom: 12px;
+            }
+
+            .footer-nav a {
+                color: var(--footer-link);
+                text-decoration: none;
+                transition: color 0.3s ease;
+                display: block;
+            }
+
+            .footer-nav a:hover {
+                color: var(--footer-hover);
+                padding-left: 5px;
+            }
+
+            /* Submenu Styles */
+            .menu-dropdown {
+                position: relative;
+            }
+
+            .submenu {
+                display: none;
+                list-style: none;
+                padding-left: 15px;
+                margin-top: 8px;
+            }
+
+            .menu-dropdown:hover .submenu {
+                display: block;
+            }
+
+            .submenu li {
+                margin-bottom: 8px;
+            }
+
+            .submenu a {
+                font-size: 0.9rem;
+                opacity: 0.8;
+            }
+
+            /* Contact Information */
+            .contact-info {
+                min-width: 200px;
+            }
+
+            .contact-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .contact-item img {
+                border-radius: 2px;
+            }
+
+            .contact-item span {
+                color: var(--footer-link);
+            }
+
+            /* Support Information */
+            .support-details p {
+                margin-bottom: 10px;
+            }
+
+            .whatsapp-link,
+            .email-link {
+                color: var(--footer-link);
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            .whatsapp-link:hover,
+            .email-link:hover {
+                color: var(--footer-hover);
+            }
+
+            /* Footer Bottom */
+            .footer-bottom {
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding-top: 20px;
+                text-align: center;
+            }
+
+            .copyright p {
+                margin: 0;
+                font-size: 0.9rem;
+                color: var(--footer-text);
+            }
+
+            /* Responsive Styles */
+            @media (max-width: 992px) {
+                .footer-top {
+                    gap: 30px;
+                }
+
+                .footer-column {
+                    min-width: calc(50% - 20px);
+                }
+            }
+
+            @media (max-width: 768px) {
+                .footer-top {
+                    flex-direction: column;
+                    gap: 30px;
+                }
+
+                .footer-column {
+                    min-width: 100%;
+                }
+
+                .logo-section {
+                    max-width: 100%;
+                }
+
+                .footer-social {
+                    justify-content: flex-start;
+                }
+
+                .submenu {
+                    display: block;
+                    padding-left: 20px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .site-footer {
+                    padding: 40px 0 20px;
+                }
+
+                .footer-title {
+                    font-size: 1.1rem;
+                }
+
+                .footer-nav a {
+                    font-size: 0.95rem;
+                }
+            }
+        </style>
+
+        <script>
+            // Mobile menu toggle for footer navigation
+            document.addEventListener('DOMContentLoaded', function () {
+                const menuTitles = document.querySelectorAll('.footer-title');
+
+                if (window.innerWidth <= 768) {
+                    menuTitles.forEach(title => {
+                        title.addEventListener('click', function () {
+                            const nextUl = this.nextElementSibling;
+                            if (nextUl && nextUl.classList.contains('footer-nav')) {
+                                nextUl.style.display = nextUl.style.display === 'none' ? 'block' : 'none';
+                            }
+                        });
+
+                        // Initially hide menus on mobile
+                        const nextUl = this.nextElementSibling;
+                        if (nextUl && nextUl.classList.contains('footer-nav')) {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        </script>
+    
+
+         <!-- End Footer Template -->
+
+    </div>
+
+    <div id="body_overlay"></div>
+
+
+
+
+
+
+    <!-- mfn_hook_bottom --><!-- mfn_hook_bottom -->
+
+   
+    <link data-minify="1" rel='stylesheet' id='mfn-element-list-2-css'
+        href='wp-content/cache/min/1/wp-content/themes/betheme/css/elements/list-2.css?ver=1741159421'
+        type='text/css' media='all' />
+    <link data-minify="1" rel='stylesheet' id='mfn-post-local-styles-147761748226713-css'
+        href='wp-content/cache/min/1/wp-content/uploads/betheme/css/post-14776.css?ver=1741159421'
+        type='text/css' media='all' />
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/dist/hooks.min.js?ver=4d63a3d491d11ffd8ac6"
+        id="wp-hooks-js"></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/dist/i18n.min.js?ver=5e580eb46a90c2b997e6"
+        id="wp-i18n-js"></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="wp-i18n-js-after">
+/* <![CDATA[ */
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+/* ]]> */
+</script>
+   
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="contact-form-7-js-before">
+
+</script>
+    <script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/cache/min/1/wp-content/plugins/contact-form-7/includes/js/index.js?ver=1741159421"
+        id="contact-form-7-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="rocket-browser-checker-js-after">
+/* <![CDATA[ */
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+/* ]]> */
+</script>
+   
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="rocket-preload-links-js-after">
+/* <![CDATA[ */
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+/* ]]> */
+</script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/jquery/jquery.min.js?ver=3.7.1"
+        id="jquery-core-js"></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+        id="jquery-migrate-js"></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/plugins/wpb-popup-for-contact-form-7/assets/js/sweetalert2.all.min.js?ver=11.4.8"
+        id="wpb-pcf-sweetalert2-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/underscore.min.js?ver=1.13.7" id="underscore-js"
+        defer></script>
+   
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/wp-util.min.js?ver=6.8.1" id="wp-util-js"
+        defer></script>
+    
+    <script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/cache/min/1/wp-content/plugins/wpb-popup-for-contact-form-7/assets/js/frontend.js?ver=1741159421"
+        id="wpb-pcf-scripts-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/jquery/ui/core.min.js?ver=1.13.3"
+        id="jquery-ui-core-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/jquery/ui/tabs.min.js?ver=1.13.3"
+        id="jquery-ui-tabs-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/js/plugins/debouncedresize.min.js?ver=27.5"
+        id="mfn-debouncedresize-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/js/plugins/magnificpopup.min.js?ver=27.5"
+        id="mfn-magnificpopup-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/js/menu.min.js?ver=27.5" id="mfn-menu-js"
+        defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/js/plugins/visible.min.js?ver=27.5"
+        id="mfn-visible-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/assets/animations/animations.min.js?ver=27.5"
+        id="mfn-animations-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/js/plugins/enllax.min.js?ver=27.5"
+        id="mfn-enllax-js" defer></script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/js/parallax/translate3d.min.js?ver=27.5"
+        id="mfn-parallax-js" defer></script>
+    <script type="text/javascript" id="mfn-scripts-js-extra">
+        /* <![CDATA[ */
+        var mfn = { "mobileInit": "1240", "parallax": "translate3d", "responsive": "1", "sidebarSticky": "", "lightbox": { "disable": false, "disableMobile": false, "title": false }, "slider": { "blog": 0, "clients": 0, "offer": 0, "portfolio": 0, "shop": 0, "slider": 0, "testimonials": 0 }, "livesearch": { "minChar": 3, "loadPosts": 10, "translation": { "pages": "Pages", "categories": "Categories", "portfolio": "Portfolio", "post": "Posts", "products": "Products" } }, "accessibility": { "translation": { "headerContainer": "Header container", "toggleSubmenu": "Toggle submenu" } }, "home_url": "", "home_url_lang": "https:\/\/onlinequranstar.com", "site_url": "https:\/\/onlinequranstar.com", "translation": { "success_message": "Link copied to the clipboard.", "error_message": "Something went wrong. Please try again later!" }};
+        /* ]]> */
+    </script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-content/themes/betheme/js/scripts.min.js?ver=27.5"
+        id="mfn-scripts-js" defer></script>
+   
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"
+        data-rocket-src="wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0"
+        id="wp-polyfill-js"></script>
+
+    
+   
+    <script>window.lazyLoadOptions = [{ elements_selector: "img[data-lazy-src],.rocket-lazyload,iframe[data-lazy-src]", data_src: "lazy-src", data_srcset: "lazy-srcset", data_sizes: "lazy-sizes", class_loading: "lazyloading", class_loaded: "lazyloaded", threshold: 300, callback_loaded: function (element) { if (element.tagName === "IFRAME" && element.dataset.rocketLazyload == "fitvidscompatible") { if (element.classList.contains("lazyloaded")) { if (typeof window.jQuery != "undefined") { if (jQuery.fn.fitVids) { jQuery(element).parent().fitVids() } } } } } }, { elements_selector: ".rocket-lazyload", data_src: "lazy-src", data_srcset: "lazy-srcset", data_sizes: "lazy-sizes", class_loading: "lazyloading", class_loaded: "lazyloaded", threshold: 300, }]; window.addEventListener('LazyLoad::Initialized', function (e) {
+            var lazyLoadInstance = e.detail.instance; if (window.MutationObserver) {
+                var observer = new MutationObserver(function (mutations) {
+                    var image_count = 0; var iframe_count = 0; var rocketlazy_count = 0; mutations.forEach(function (mutation) {
+                        for (var i = 0; i < mutation.addedNodes.length; i++) {
+                            if (typeof mutation.addedNodes[i].getElementsByTagName !== 'function') { continue }
+                            if (typeof mutation.addedNodes[i].getElementsByClassName !== 'function') { continue }
+                            images = mutation.addedNodes[i].getElementsByTagName('img'); is_image = mutation.addedNodes[i].tagName == "IMG"; iframes = mutation.addedNodes[i].getElementsByTagName('iframe'); is_iframe = mutation.addedNodes[i].tagName == "IFRAME"; rocket_lazy = mutation.addedNodes[i].getElementsByClassName('rocket-lazyload'); image_count += images.length; iframe_count += iframes.length; rocketlazy_count += rocket_lazy.length; if (is_image) { image_count += 1 }
+                            if (is_iframe) { iframe_count += 1 }
+                        }
+                    }); if (image_count > 0 || iframe_count > 0 || rocketlazy_count > 0) { lazyLoadInstance.update() }
+                }); var b = document.getElementsByTagName("body")[0]; var config = { childList: !0, subtree: !0 }; observer.observe(b, config)
+            }
+        }, !1)</script>
+    <script data-no-minify="1" async
+        src="wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>
+    <script>
+        function lazyLoadThumb(e) { var t = '<img data-lazy-src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"><noscript><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"></noscript>', a = '<button class="play" aria-label="play Youtube video"></button>'; return t.replace("ID", e) + a } function lazyLoadYoutubeIframe() { var e = document.createElement("iframe"), t = "ID?autoplay=1"; t += 0 === this.parentNode.dataset.query.length ? '' : '&' + this.parentNode.dataset.query; e.setAttribute("src", t.replace("ID", this.parentNode.dataset.src)), e.setAttribute("frameborder", "0"), e.setAttribute("allowfullscreen", "1"), e.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"), this.parentNode.parentNode.replaceChild(e, this.parentNode) } document.addEventListener("DOMContentLoaded", function () { var e, t, p, a = document.getElementsByClassName("rll-youtube-player"); for (t = 0; t < a.length; t++)e = document.createElement("div"), e.setAttribute("data-id", a[t].dataset.id), e.setAttribute("data-query", a[t].dataset.query), e.setAttribute("data-src", a[t].dataset.src), e.innerHTML = lazyLoadThumb(a[t].dataset.id), a[t].appendChild(e), p = e.querySelector('.play'), p.onclick = lazyLoadYoutubeIframe });</script>
+
+</body>
+
+</html>
+
